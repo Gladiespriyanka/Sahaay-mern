@@ -26,7 +26,7 @@ function startProcess(command, args, cwd, name) {
 
 // Start backend
 console.log('📡 Starting Backend Server...');
-const backendProcess = startProcess('npm', ['run', 'dev'], path.join(__dirname, 'backend'), 'Backend');
+const backendProcess = startProcess('npm', [' run', 'dev'], path.join(__dirname, 'backend'), 'Backend');
 
 // Wait a bit for backend to start
 setTimeout(() => {
