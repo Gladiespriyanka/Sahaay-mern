@@ -1,0 +1,20 @@
+name: Sahaay Project Review
+version: 0.0.1
+schema: v1
+
+prompts:
+  - name: Analyze Sahaay Project
+    description: Ask the model to analyze and improve the project
+    prompt: >
+      Check and improve my complete React project in `sahaay-mern`. Suggest architecture changes, refactor poor code, recommend new features for elderly emotional wellness, and generate updated code snippets.
+
+providers:
+  - id: openrouter
+    name: OpenRouter GPT-4o
+    apiBase: https://openrouter.ai/api/v1
+    apiKey: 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
+    model: openai/gpt-4o
+    completionParams:
+      temperature: 0.7
+
+defaultProvider: openrouter
