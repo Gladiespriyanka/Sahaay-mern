@@ -1,40 +1,40 @@
-import React from "react";
+import React from 'react';
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
-} from "react-router-dom";
-import { ThemeProvider } from "@mui/material/styles";
-import { professionalTheme } from "./theme/professionalTheme";
-import { CssBaseline, GlobalStyles } from "@mui/material";
-import { QueryClient, QueryClientProvider } from "react-query";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+} from 'react-router-dom';
+import { ThemeProvider } from '@mui/material/styles';
+import { professionalTheme } from './theme/professionalTheme';
+import { CssBaseline, GlobalStyles } from '@mui/material';
+import { QueryClient, QueryClientProvider } from 'react-query';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 // Context
-import { AuthProvider, useAuth } from "./contexts/AuthContext";
-import { LanguageProvider } from "./contexts/LanguageContext";
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 
 // Pages
-import LoginPage from "./pages/LoginPage";
-import HomePage from "./pages/HomePage";
-import MemoriesPage from "./pages/MemoriesPage";
-import ChatPage from "./pages/ChatPage";
-import ProfilePage from "./pages/ProfilePage";
-import MemoryDetailsPage from "./pages/MemoryDetailsPage";
-import CreateMemoryPage from "./pages/CreateMemoryPage";
-import TimeCapsulePage from "./pages/TimeCapsulePage";
-import MemoryTreePage from "./pages/MemoryTreePage";
-import LanguageSelectionPage from "./pages/LanguageSelectionPage";
-import HealingModePage from "./pages/HealingModePage";
-import EmotionalCompassPage from "./pages/EmotionalCompassPage";
-import SharedStoriesPage from "./pages/SharedStoriesPage";
-import MemoryTimelinePage from "./pages/MemoryTimelinePage";
+import LoginPage from './pages/LoginPage';
+import HomePage from './pages/HomePage';
+import MemoriesPage from './pages/MemoriesPage';
+import ChatPage from './pages/ChatPage';
+import ProfilePage from './pages/ProfilePage';
+import MemoryDetailsPage from './pages/MemoryDetailsPage';
+import CreateMemoryPage from './pages/CreateMemoryPage';
+import TimeCapsulePage from './pages/TimeCapsulePage';
+import MemoryTreePage from './pages/MemoryTreePage';
+import LanguageSelectionPage from './pages/LanguageSelectionPage';
+import HealingModePage from './pages/HealingModePage';
+import EmotionalCompassPage from './pages/EmotionalCompassPage';
+import SharedStoriesPage from './pages/SharedStoriesPage';
+import MemoryTimelinePage from './pages/MemoryTimelinePage';
 
 // Components
-import Layout from "./components/Layout/Layout";
-import LoadingScreen from "./components/Common/LoadingScreen";
+import Layout from './components/Layout/Layout';
+import LoadingScreen from './components/Common/LoadingScreen';
 
 // Create React Query client
 const queryClient = new QueryClient({
@@ -52,31 +52,31 @@ const globalStyles = (
   <GlobalStyles
     styles={{
       body: {
-        background: "#F8F9FA",
-        minHeight: "100vh",
+        background: '#F8F9FA',
+        minHeight: '100vh',
         fontFamily: '"Roboto", "Segoe UI", "Arial", sans-serif',
-        fontSize: "16px",
+        fontSize: '16px',
         lineHeight: 1.6,
-        color: "#2C3E50",
+        color: '#2C3E50',
       },
-      "*": {
-        boxSizing: "border-box",
+      '*': {
+        boxSizing: 'border-box',
       },
-      "html, body, #root": {
-        height: "100%",
+      'html, body, #root': {
+        height: '100%',
       },
-      "::-webkit-scrollbar": {
-        width: "8px",
+      '::-webkit-scrollbar': {
+        width: '8px',
       },
-      "::-webkit-scrollbar-track": {
-        background: "#E1E8ED",
-        borderRadius: "4px",
+      '::-webkit-scrollbar-track': {
+        background: '#E1E8ED',
+        borderRadius: '4px',
       },
-      "::-webkit-scrollbar-thumb": {
-        background: "linear-gradient(135deg, #2E3A59 0%, #4A5B7C 100%)",
-        borderRadius: "4px",
-        "&:hover": {
-          background: "linear-gradient(135deg, #1A2332 0%, #2E3A59 100%)",
+      '::-webkit-scrollbar-thumb': {
+        background: 'linear-gradient(135deg, #2E3A59 0%, #4A5B7C 100%)',
+        borderRadius: '4px',
+        '&:hover': {
+          background: 'linear-gradient(135deg, #1A2332 0%, #2E3A59 100%)',
         },
       },
     }}
@@ -260,7 +260,7 @@ function App() {
                     </ProtectedRoute>
                   }
                 />
-          
+
                 {/* Catch all */}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
@@ -279,8 +279,8 @@ function App() {
               pauseOnHover
               theme="light"
               toastStyle={{
-                borderRadius: "12px",
-                boxShadow: "0 8px 25px rgba(0, 0, 0, 0.1)",
+                borderRadius: '12px',
+                boxShadow: '0 8px 25px rgba(0, 0, 0, 0.1)',
               }}
             />
           </LanguageProvider>

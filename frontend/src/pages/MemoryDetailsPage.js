@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Container,
@@ -13,7 +13,7 @@ import {
   Paper,
   Grid,
   Skeleton,
-} from "@mui/material";
+} from '@mui/material';
 import {
   ArrowBack as BackIcon,
   Edit as EditIcon,
@@ -26,10 +26,10 @@ import {
   AudioFile as AudioIcon,
   VideoFile as VideoIcon,
   Psychology as AIIcon,
-} from "@mui/icons-material";
-import { motion } from "framer-motion";
-import { useParams, useNavigate } from "react-router-dom";
-import { format } from "date-fns";
+} from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { useParams, useNavigate } from 'react-router-dom';
+import { format } from 'date-fns';
 
 const MemoryDetailsPage = () => {
   const { id } = useParams();
@@ -42,7 +42,7 @@ const MemoryDetailsPage = () => {
     // Mock data - replace with API call
     const mockMemory = {
       id: parseInt(id),
-      title: "Lunch with Sarah at the new café",
+      title: 'Lunch with Sarah at the new café',
       content: `Had such a wonderful time catching up with Sarah today. The café had the most beautiful garden seating, and we talked for hours about everything and nothing. The lavender latte was incredible!
 
 The weather was perfect - warm but not too hot, with a gentle breeze that made the outdoor seating feel magical. Sarah told me about her new job and how excited she is about the creative opportunities. We reminisced about our college days and laughed until our sides hurt.
@@ -50,32 +50,32 @@ The weather was perfect - warm but not too hot, with a gentle breeze that made t
 The café itself was like something out of a fairy tale. Hanging plants everywhere, string lights creating a cozy ambiance, and the most delicious pastries. I had their signature lavender honey scone that practically melted in my mouth.
 
 We made plans to come back next month when they're launching their evening menu. It's moments like these that remind me how precious friendship is and how important it is to make time for the people who matter.`,
-      emotion: "happy",
-      tags: ["friends", "food", "café", "nostalgia", "nature"],
-      date: new Date("2024-01-15"),
+      emotion: 'happy',
+      tags: ['friends', 'food', 'café', 'nostalgia', 'nature'],
+      date: new Date('2024-01-15'),
       isFavorite: true,
-      mediaType: "image",
-      color: "#a8b3ff",
-      location: "Garden Café Downtown",
-      weather: "Sunny, 72°F",
-      people: ["Sarah Johnson"],
-      mood: "Joyful and grateful",
+      mediaType: 'image',
+      color: '#a8b3ff',
+      location: 'Garden Café Downtown',
+      weather: 'Sunny, 72°F',
+      people: ['Sarah Johnson'],
+      mood: 'Joyful and grateful',
     };
 
     const mockInsights = {
-      sentiment: "Very Positive",
-      keyEmotions: ["Joy", "Gratitude", "Nostalgia", "Contentment"],
-      themes: ["Friendship", "Food & Dining", "Nature", "Memories"],
+      sentiment: 'Very Positive',
+      keyEmotions: ['Joy', 'Gratitude', 'Nostalgia', 'Contentment'],
+      themes: ['Friendship', 'Food & Dining', 'Nature', 'Memories'],
       suggestions: [
-        "Consider reaching out to Sarah more often",
-        "Try visiting more outdoor cafés",
-        "Document more friendship moments",
-        "Explore lavender-flavored foods",
+        'Consider reaching out to Sarah more often',
+        'Try visiting more outdoor cafés',
+        'Document more friendship moments',
+        'Explore lavender-flavored foods',
       ],
       relatedMemories: [
-        "Coffee date with Emma",
+        'Coffee date with Emma',
         "Sarah's birthday celebration",
-        "Weekend brunch adventures",
+        'Weekend brunch adventures',
       ],
     };
 
@@ -86,13 +86,13 @@ We made plans to come back next month when they're launching their evening menu.
     }, 1000);
   }, [id]);
 
-  const getMediaIcon = (type) => {
+  const getMediaIcon = type => {
     switch (type) {
-      case "image":
+      case 'image':
         return <ImageIcon />;
-      case "audio":
+      case 'audio':
         return <AudioIcon />;
-      case "video":
+      case 'video':
         return <VideoIcon />;
       default:
         return <EmotionIcon />;
@@ -100,7 +100,7 @@ We made plans to come back next month when they're launching their evening menu.
   };
 
   const toggleFavorite = () => {
-    setMemory((prev) => ({ ...prev, isFavorite: !prev.isFavorite }));
+    setMemory(prev => ({ ...prev, isFavorite: !prev.isFavorite }));
   };
 
   if (loading) {
@@ -141,17 +141,17 @@ We made plans to come back next month when they're launching their evening menu.
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-          <IconButton onClick={() => navigate("/memories")} sx={{ mr: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
+          <IconButton onClick={() => navigate('/memories')} sx={{ mr: 2 }}>
             <BackIcon />
           </IconButton>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
             Memory Details
           </Typography>
-          <Box sx={{ display: "flex", gap: 1 }}>
+          <Box sx={{ display: 'flex', gap: 1 }}>
             <IconButton
               onClick={toggleFavorite}
-              sx={{ color: memory.isFavorite ? "#ff6b6b" : "action.disabled" }}
+              sx={{ color: memory.isFavorite ? '#ff6b6b' : 'action.disabled' }}
             >
               {memory.isFavorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
             </IconButton>
@@ -162,7 +162,7 @@ We made plans to come back next month when they're launching their evening menu.
               variant="outlined"
               startIcon={<EditIcon />}
               onClick={() => navigate(`/memories/${id}/edit`)}
-              sx={{ textTransform: "none" }}
+              sx={{ textTransform: 'none' }}
             >
               Edit
             </Button>
@@ -181,14 +181,14 @@ We made plans to come back next month when they're launching their evening menu.
             mb: 4,
             background: `linear-gradient(135deg, ${memory.color}15, ${memory.color}05)`,
             border: `1px solid ${memory.color}30`,
-            position: "relative",
-            overflow: "hidden",
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
           {/* Color Bar */}
           <Box
             sx={{
-              position: "absolute",
+              position: 'absolute',
               top: 0,
               left: 0,
               right: 0,
@@ -200,7 +200,7 @@ We made plans to come back next month when they're launching their evening menu.
           <CardContent sx={{ p: 4, pt: 5 }}>
             {/* Header */}
             <Box
-              sx={{ display: "flex", alignItems: "flex-start", gap: 2, mb: 3 }}
+              sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, mb: 3 }}
             >
               <Avatar
                 sx={{
@@ -218,7 +218,7 @@ We made plans to come back next month when they're launching their evening menu.
                   {memory.title}
                 </Typography>
 
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
                   <Chip
                     icon={<EmotionIcon />}
                     label={memory.emotion}
@@ -230,7 +230,7 @@ We made plans to come back next month when they're launching their evening menu.
                   />
                   <Chip
                     icon={<TimeIcon />}
-                    label={format(memory.date, "PPP")}
+                    label={format(memory.date, 'PPP')}
                     variant="outlined"
                     sx={{
                       borderColor: `${memory.color}50`,
@@ -257,17 +257,17 @@ We made plans to come back next month when they're launching their evening menu.
               sx={{
                 lineHeight: 1.8,
                 mb: 4,
-                fontSize: "1.1rem",
-                color: "text.primary",
-                whiteSpace: "pre-line",
+                fontSize: '1.1rem',
+                color: 'text.primary',
+                whiteSpace: 'pre-line',
               }}
             >
               {memory.content}
             </Typography>
 
             {/* Tags */}
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 3 }}>
-              {memory.tags.map((tag) => (
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 3 }}>
+              {memory.tags.map(tag => (
                 <Chip
                   key={tag}
                   label={`#${tag}`}
@@ -276,10 +276,10 @@ We made plans to come back next month when they're launching their evening menu.
                   sx={{
                     borderColor: `${memory.color}50`,
                     color: memory.color,
-                    "&:hover": {
+                    '&:hover': {
                       backgroundColor: `${memory.color}10`,
                     },
-                    cursor: "pointer",
+                    cursor: 'pointer',
                   }}
                 />
               ))}
@@ -309,7 +309,7 @@ We made plans to come back next month when they're launching their evening menu.
                   >
                     People
                   </Typography>
-                  {memory.people.map((person) => (
+                  {memory.people.map(person => (
                     <Chip
                       key={person}
                       label={person}
@@ -344,14 +344,14 @@ We made plans to come back next month when they're launching their evening menu.
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <Card sx={{ p: 4 }}>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
               <Avatar
                 sx={{
                   width: 40,
                   height: 40,
                   mr: 2,
                   background:
-                    "linear-gradient(135deg, #a8b3ff 0%, #ffb3d9 100%)",
+                    'linear-gradient(135deg, #a8b3ff 0%, #ffb3d9 100%)',
                 }}
               >
                 <AIIcon />
@@ -366,7 +366,7 @@ We made plans to come back next month when they're launching their evening menu.
                 <Paper
                   sx={{
                     p: 3,
-                    backgroundColor: "rgba(168, 179, 255, 0.1)",
+                    backgroundColor: 'rgba(168, 179, 255, 0.1)',
                     mb: 2,
                   }}
                 >
@@ -379,15 +379,15 @@ We made plans to come back next month when they're launching their evening menu.
                   <Chip
                     label={aiInsights.sentiment}
                     sx={{
-                      backgroundColor: "#4ade80",
-                      color: "white",
+                      backgroundColor: '#4ade80',
+                      color: 'white',
                       fontWeight: 500,
                     }}
                   />
                 </Paper>
 
                 <Paper
-                  sx={{ p: 3, backgroundColor: "rgba(255, 179, 217, 0.1)" }}
+                  sx={{ p: 3, backgroundColor: 'rgba(255, 179, 217, 0.1)' }}
                 >
                   <Typography
                     variant="subtitle2"
@@ -395,15 +395,15 @@ We made plans to come back next month when they're launching their evening menu.
                   >
                     Key Emotions
                   </Typography>
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                    {aiInsights.keyEmotions.map((emotion) => (
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                    {aiInsights.keyEmotions.map(emotion => (
                       <Chip
                         key={emotion}
                         label={emotion}
                         size="small"
                         sx={{
-                          backgroundColor: "rgba(255, 179, 217, 0.3)",
-                          color: "#d946ef",
+                          backgroundColor: 'rgba(255, 179, 217, 0.3)',
+                          color: '#d946ef',
                         }}
                       />
                     ))}
@@ -415,7 +415,7 @@ We made plans to come back next month when they're launching their evening menu.
                 <Paper
                   sx={{
                     p: 3,
-                    backgroundColor: "rgba(179, 255, 230, 0.1)",
+                    backgroundColor: 'rgba(179, 255, 230, 0.1)',
                     mb: 2,
                   }}
                 >
@@ -425,15 +425,15 @@ We made plans to come back next month when they're launching their evening menu.
                   >
                     Themes
                   </Typography>
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                    {aiInsights.themes.map((theme) => (
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                    {aiInsights.themes.map(theme => (
                       <Chip
                         key={theme}
                         label={theme}
                         size="small"
                         sx={{
-                          backgroundColor: "rgba(179, 255, 230, 0.3)",
-                          color: "#059669",
+                          backgroundColor: 'rgba(179, 255, 230, 0.3)',
+                          color: '#059669',
                         }}
                       />
                     ))}
@@ -441,7 +441,7 @@ We made plans to come back next month when they're launching their evening menu.
                 </Paper>
 
                 <Paper
-                  sx={{ p: 3, backgroundColor: "rgba(255, 216, 155, 0.1)" }}
+                  sx={{ p: 3, backgroundColor: 'rgba(255, 216, 155, 0.1)' }}
                 >
                   <Typography
                     variant="subtitle2"
@@ -453,7 +453,7 @@ We made plans to come back next month when they're launching their evening menu.
                     <Typography
                       key={index}
                       variant="body2"
-                      sx={{ mb: 1, color: "text.secondary" }}
+                      sx={{ mb: 1, color: 'text.secondary' }}
                     >
                       • {suggestion}
                     </Typography>
@@ -463,7 +463,7 @@ We made plans to come back next month when they're launching their evening menu.
 
               <Grid item xs={12}>
                 <Paper
-                  sx={{ p: 3, backgroundColor: "rgba(168, 179, 255, 0.05)" }}
+                  sx={{ p: 3, backgroundColor: 'rgba(168, 179, 255, 0.05)' }}
                 >
                   <Typography
                     variant="subtitle2"
@@ -471,8 +471,8 @@ We made plans to come back next month when they're launching their evening menu.
                   >
                     Related Memories
                   </Typography>
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                    {aiInsights.relatedMemories.map((relatedMemory) => (
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                    {aiInsights.relatedMemories.map(relatedMemory => (
                       <Chip
                         key={relatedMemory}
                         label={relatedMemory}
@@ -480,9 +480,9 @@ We made plans to come back next month when they're launching their evening menu.
                           /* Navigate to related memory */
                         }}
                         sx={{
-                          cursor: "pointer",
-                          "&:hover": {
-                            backgroundColor: "rgba(168, 179, 255, 0.2)",
+                          cursor: 'pointer',
+                          '&:hover': {
+                            backgroundColor: 'rgba(168, 179, 255, 0.2)',
                           },
                         }}
                       />

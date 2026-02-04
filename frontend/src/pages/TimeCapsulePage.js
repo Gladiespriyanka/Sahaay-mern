@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Box,
   Container,
@@ -20,7 +20,7 @@ import {
   ListItemIcon,
   ListItemText,
   Divider,
-} from "@mui/material";
+} from '@mui/material';
 import {
   Schedule as ScheduleIcon,
   ArrowBack as BackIcon,
@@ -31,99 +31,99 @@ import {
   Delete as DeleteIcon,
   Lock as LockIcon,
   AccessTime as TimeIcon,
-} from "@mui/icons-material";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+} from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const TimeCapsulePage = () => {
   const navigate = useNavigate();
-  const [message, setMessage] = useState("");
-  const [deliveryDate, setDeliveryDate] = useState("");
-  const [deliveryTime, setDeliveryTime] = useState("1-year");
+  const [message, setMessage] = useState('');
+  const [deliveryDate, setDeliveryDate] = useState('');
+  const [deliveryTime, setDeliveryTime] = useState('1-year');
   const [isRecording, setIsRecording] = useState(false);
   const [capsules, setCapsules] = useState([
     {
       id: 1,
-      type: "text",
-      title: "Reflections on this year",
-      deliveryDate: "2025-01-15",
-      status: "scheduled",
-      createdAt: "2024-01-15",
+      type: 'text',
+      title: 'Reflections on this year',
+      deliveryDate: '2025-01-15',
+      status: 'scheduled',
+      createdAt: '2024-01-15',
     },
     {
       id: 2,
-      type: "voice",
-      title: "Birthday message to myself",
-      deliveryDate: "2024-12-25",
-      status: "scheduled",
-      createdAt: "2024-01-01",
+      type: 'voice',
+      title: 'Birthday message to myself',
+      deliveryDate: '2024-12-25',
+      status: 'scheduled',
+      createdAt: '2024-01-01',
     },
     {
       id: 3,
-      type: "text",
-      title: "Goals for the future",
-      deliveryDate: "2024-07-01",
-      status: "delivered",
-      createdAt: "2023-07-01",
+      type: 'text',
+      title: 'Goals for the future',
+      deliveryDate: '2024-07-01',
+      status: 'delivered',
+      createdAt: '2023-07-01',
     },
   ]);
 
   const handleCreateCapsule = () => {
     if (!message && !isRecording) {
-      toast.error("Please enter a message or record audio");
+      toast.error('Please enter a message or record audio');
       return;
     }
 
     const newCapsule = {
       id: Date.now(),
-      type: isRecording ? "voice" : "text",
-      title: message.substring(0, 50) + "...",
+      type: isRecording ? 'voice' : 'text',
+      title: message.substring(0, 50) + '...',
       deliveryDate: deliveryDate || getDefaultDeliveryDate(),
-      status: "scheduled",
-      createdAt: new Date().toISOString().split("T")[0],
+      status: 'scheduled',
+      createdAt: new Date().toISOString().split('T')[0],
     };
 
     setCapsules([newCapsule, ...capsules]);
-    setMessage("");
-    setDeliveryDate("");
-    setDeliveryTime("1-year");
-    toast.success("Time capsule created successfully!");
+    setMessage('');
+    setDeliveryDate('');
+    setDeliveryTime('1-year');
+    toast.success('Time capsule created successfully!');
   };
 
   const getDefaultDeliveryDate = () => {
     const date = new Date();
     switch (deliveryTime) {
-      case "1-month":
+      case '1-month':
         date.setMonth(date.getMonth() + 1);
         break;
-      case "6-months":
+      case '6-months':
         date.setMonth(date.getMonth() + 6);
         break;
-      case "1-year":
+      case '1-year':
         date.setFullYear(date.getFullYear() + 1);
         break;
-      case "5-years":
+      case '5-years':
         date.setFullYear(date.getFullYear() + 5);
         break;
       default:
         date.setFullYear(date.getFullYear() + 1);
     }
-    return date.toISOString().split("T")[0];
+    return date.toISOString().split('T')[0];
   };
 
   const toggleRecording = () => {
     setIsRecording(!isRecording);
     if (!isRecording) {
-      toast.info("Recording started...");
+      toast.info('Recording started...');
     } else {
-      toast.success("Recording saved!");
+      toast.success('Recording saved!');
     }
   };
 
-  const deleteCapsule = (id) => {
-    setCapsules(capsules.filter((capsule) => capsule.id !== id));
-    toast.success("Time capsule deleted");
+  const deleteCapsule = id => {
+    setCapsules(capsules.filter(capsule => capsule.id !== id));
+    toast.success('Time capsule deleted');
   };
 
   return (
@@ -134,8 +134,8 @@ const TimeCapsulePage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", mb: 4 }}>
-          <IconButton onClick={() => navigate("/")} sx={{ mr: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
+          <IconButton onClick={() => navigate('/')} sx={{ mr: 2 }}>
             <BackIcon />
           </IconButton>
           <Box sx={{ flexGrow: 1 }}>
@@ -150,7 +150,7 @@ const TimeCapsulePage = () => {
             sx={{
               width: 64,
               height: 64,
-              backgroundColor: "primary.main",
+              backgroundColor: 'primary.main',
             }}
           >
             <ScheduleIcon sx={{ fontSize: 32 }} />
@@ -180,7 +180,7 @@ const TimeCapsulePage = () => {
                     multiline
                     rows={6}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    onChange={e => setMessage(e.target.value)}
                     disabled={isRecording}
                     sx={{ mb: 2 }}
                   />
@@ -191,7 +191,7 @@ const TimeCapsulePage = () => {
                     <InputLabel>Delivery Timeframe</InputLabel>
                     <Select
                       value={deliveryTime}
-                      onChange={(e) => setDeliveryTime(e.target.value)}
+                      onChange={e => setDeliveryTime(e.target.value)}
                       label="Delivery Timeframe"
                     >
                       <MenuItem value="1-month">1 Month</MenuItem>
@@ -208,21 +208,21 @@ const TimeCapsulePage = () => {
                     label="Custom Delivery Date"
                     type="date"
                     value={deliveryDate}
-                    onChange={(e) => setDeliveryDate(e.target.value)}
+                    onChange={e => setDeliveryDate(e.target.value)}
                     InputLabelProps={{ shrink: true }}
                     helperText="Optional: Override timeframe with specific date"
                   />
                 </Grid>
 
                 <Grid item xs={12}>
-                  <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     <Button
-                      variant={isRecording ? "contained" : "outlined"}
+                      variant={isRecording ? 'contained' : 'outlined'}
                       startIcon={isRecording ? <StopIcon /> : <MicIcon />}
                       onClick={toggleRecording}
-                      color={isRecording ? "error" : "primary"}
+                      color={isRecording ? 'error' : 'primary'}
                     >
-                      {isRecording ? "Stop Recording" : "Record Audio Message"}
+                      {isRecording ? 'Stop Recording' : 'Record Audio Message'}
                     </Button>
 
                     {isRecording && (
@@ -230,7 +230,7 @@ const TimeCapsulePage = () => {
                         label="Recording..."
                         color="error"
                         icon={<MicIcon />}
-                        sx={{ animation: "pulse 1.5s infinite" }}
+                        sx={{ animation: 'pulse 1.5s infinite' }}
                       />
                     )}
                   </Box>
@@ -275,12 +275,12 @@ const TimeCapsulePage = () => {
                             width: 40,
                             height: 40,
                             backgroundColor:
-                              capsule.status === "delivered"
-                                ? "success.main"
-                                : "primary.main",
+                              capsule.status === 'delivered'
+                                ? 'success.main'
+                                : 'primary.main',
                           }}
                         >
-                          {capsule.status === "delivered" ? (
+                          {capsule.status === 'delivered' ? (
                             <PlayIcon />
                           ) : (
                             <LockIcon />
@@ -289,24 +289,24 @@ const TimeCapsulePage = () => {
                       </ListItemIcon>
                       <ListItemText
                         primary={capsule.title}
-                        secondary={`${capsule.type === "voice" ? "Voice Message" : "Text Message"} • ${
-                          capsule.status === "delivered"
+                        secondary={`${capsule.type === 'voice' ? 'Voice Message' : 'Text Message'} • ${
+                          capsule.status === 'delivered'
                             ? `Delivered on ${capsule.deliveryDate}`
                             : `Scheduled for ${capsule.deliveryDate}`
                         }`}
                         primaryTypographyProps={{
-                          variant: "body1",
+                          variant: 'body1',
                           sx: { fontWeight: 500 },
                         }}
                         secondaryTypographyProps={{
-                          variant: "caption",
-                          color: "text.secondary",
+                          variant: 'caption',
+                          color: 'text.secondary',
                         }}
                       />
                       <IconButton
                         size="small"
                         onClick={() => deleteCapsule(capsule.id)}
-                        sx={{ color: "error.main" }}
+                        sx={{ color: 'error.main' }}
                       >
                         <DeleteIcon />
                       </IconButton>
@@ -326,19 +326,19 @@ const TimeCapsulePage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <Paper sx={{ p: 4, backgroundColor: "#F8F9FA" }}>
+            <Paper sx={{ p: 4, backgroundColor: '#F8F9FA' }}>
               <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
                 How Time Capsules Work
               </Typography>
               <Grid container spacing={3}>
                 <Grid item xs={12} md={4}>
-                  <Box sx={{ textAlign: "center" }}>
+                  <Box sx={{ textAlign: 'center' }}>
                     <Avatar
                       sx={{
                         width: 56,
                         height: 56,
-                        backgroundColor: "primary.main",
-                        margin: "0 auto",
+                        backgroundColor: 'primary.main',
+                        margin: '0 auto',
                         mb: 2,
                       }}
                     >
@@ -353,13 +353,13 @@ const TimeCapsulePage = () => {
                   </Box>
                 </Grid>
                 <Grid item xs={12} md={4}>
-                  <Box sx={{ textAlign: "center" }}>
+                  <Box sx={{ textAlign: 'center' }}>
                     <Avatar
                       sx={{
                         width: 56,
                         height: 56,
-                        backgroundColor: "secondary.main",
-                        margin: "0 auto",
+                        backgroundColor: 'secondary.main',
+                        margin: '0 auto',
                         mb: 2,
                       }}
                     >
@@ -374,13 +374,13 @@ const TimeCapsulePage = () => {
                   </Box>
                 </Grid>
                 <Grid item xs={12} md={4}>
-                  <Box sx={{ textAlign: "center" }}>
+                  <Box sx={{ textAlign: 'center' }}>
                     <Avatar
                       sx={{
                         width: 56,
                         height: 56,
-                        backgroundColor: "success.main",
-                        margin: "0 auto",
+                        backgroundColor: 'success.main',
+                        margin: '0 auto',
                         mb: 2,
                       }}
                     >

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo } from 'react';
 import {
   Box,
   Container,
@@ -10,7 +10,7 @@ import {
   Chip,
   Paper,
   Tooltip,
-} from "@mui/material";
+} from '@mui/material';
 import {
   Memory as MemoryIcon,
   Chat as ChatIcon,
@@ -46,13 +46,13 @@ import {
   Flight as TravelIcon,
   Camera as CameraIcon,
   Brush as ArtIcon,
-} from "@mui/icons-material";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import { useLanguage } from "../contexts/LanguageContext";
-import { toast } from "react-toastify";
-import AvatarSelector from "../components/Common/AvatarSelector";
+} from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { toast } from 'react-toastify';
+import AvatarSelector from '../components/Common/AvatarSelector';
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -60,14 +60,14 @@ const HomePage = () => {
   const { t } = useLanguage();
   const [avatarSelectorOpen, setAvatarSelectorOpen] = useState(false);
   const [userAvatar, setUserAvatar] = useState(() => {
-    const saved = localStorage.getItem("userAvatar");
+    const saved = localStorage.getItem('userAvatar');
     return saved
       ? JSON.parse(saved)
-      : { id: "person", label: "Person", color: "#4285f4" };
+      : { id: 'person', label: 'Person', color: '#4285f4' };
   });
 
   // Avatar icon mapping
-  const getAvatarIcon = (avatarId) => {
+  const getAvatarIcon = avatarId => {
     const iconMap = {
       person: PersonIcon,
       elderly: ElderlyIcon,
@@ -91,34 +91,34 @@ const HomePage = () => {
       art: ArtIcon,
     };
     const IconComponent = iconMap[avatarId] || PersonIcon;
-    return <IconComponent sx={{ fontSize: "2.5rem" }} />;
+    return <IconComponent sx={{ fontSize: '2.5rem' }} />;
   };
 
-  const handleStatsClick = (stat) => {
+  const handleStatsClick = stat => {
     toast.success(`${stat.label}: ${stat.value} - ${stat.trend}`, {
-      position: "bottom-center",
+      position: 'bottom-center',
       autoClose: 2000,
     });
 
     switch (stat.label) {
-      case "Total Memories":
-        navigate("/memories");
+      case 'Total Memories':
+        navigate('/memories');
         break;
-      case "Active Sessions":
-        navigate("/chat");
+      case 'Active Sessions':
+        navigate('/chat');
         break;
-      case "Days Active":
-        toast.info("Start your memory journey today!", { autoClose: 2000 });
+      case 'Days Active':
+        toast.info('Start your memory journey today!', { autoClose: 2000 });
         break;
-      case "Insights Generated":
-        navigate("/insights");
+      case 'Insights Generated':
+        navigate('/insights');
         break;
       default:
         break;
     }
   };
 
-  const handleFeatureClick = (feature) => {
+  const handleFeatureClick = feature => {
     toast.info(`Opening ${feature.title}...`, {
       autoClose: 1500,
     });
@@ -128,91 +128,91 @@ const HomePage = () => {
   const stats = useMemo(
     () => [
       {
-        label: t("totalMemories"),
+        label: t('totalMemories'),
         value: 0,
         icon: <MemoryIcon />,
-        color: "#2E3A59",
-        trend: t("startAddingMemories"),
+        color: '#2E3A59',
+        trend: t('startAddingMemories'),
       },
       {
-        label: t("activeSessions"),
+        label: t('activeSessions'),
         value: 0,
         icon: <ChatIcon />,
-        color: "#8B5A3C",
-        trend: t("beginYourFirstChat"),
+        color: '#8B5A3C',
+        trend: t('beginYourFirstChat'),
       },
       {
-        label: t("daysActive"),
+        label: t('daysActive'),
         value: 0,
         icon: <TrendingUpIcon />,
-        color: "#4A6741",
-        trend: t("startYourJourney"),
+        color: '#4A6741',
+        trend: t('startYourJourney'),
       },
       {
-        label: t("insightsGenerated"),
+        label: t('insightsGenerated'),
         value: 0,
         icon: <PsychologyIcon />,
-        color: "#2980B9",
-        trend: t("discoverInsights"),
+        color: '#2980B9',
+        trend: t('discoverInsights'),
       },
     ],
-    [t],
+    [t]
   );
 
   const features = useMemo(
     () => [
       {
-        title: t("timeCapsule"),
-        description: t("timeCapsuleDesc"),
+        title: t('timeCapsule'),
+        description: t('timeCapsuleDesc'),
         icon: <ScheduleIcon />,
-        color: "#2E3A59",
-        path: "/time-capsule",
+        color: '#2E3A59',
+        path: '/time-capsule',
       },
       {
-        title: t("healingMode"),
-        description: t("healingModeDesc"),
+        title: t('healingMode'),
+        description: t('healingModeDesc'),
         icon: <HealingIcon />,
-        color: "#4A6741",
-        path: "/healing",
+        color: '#4A6741',
+        path: '/healing',
       },
       {
-        title: t("memoryTree"),
-        description: t("memoryTreeDesc"),
+        title: t('memoryTree'),
+        description: t('memoryTreeDesc'),
         icon: <TreeIcon />,
-        color: "#8B5A3C",
-        path: "/memory-tree",
+        color: '#8B5A3C',
+        path: '/memory-tree',
       },
       {
-        title: t("emotionalCompass"),
-        description: t("emotionalCompassDesc"),
+        title: t('emotionalCompass'),
+        description: t('emotionalCompassDesc'),
         icon: <CompassIcon />,
-        color: "#2980B9",
-        path: "/emotional-compass",
+        color: '#2980B9',
+        path: '/emotional-compass',
       },
       {
-        title: t("sharedStories"),
-        description: t("sharedStoriesDesc"),
+        title: t('sharedStories'),
+        description: t('sharedStoriesDesc'),
         icon: <VoiceIcon />,
-        color: "#2980B9",
-        path: "/shared-stories",
+        color: '#2980B9',
+        path: '/shared-stories',
       },
       {
-        title: t("memoryTimeline"),
-        description: t("memoryTimelineDesc"),
+        title: t('memoryTimeline'),
+        description: t('memoryTimelineDesc'),
         icon: <TimelineIcon />,
-        color: "#8B5A3C",
-        path: "/memory-timeline",
+        color: '#8B5A3C',
+        path: '/memory-timeline',
       },
     ],
-    [t],
+    [t]
   );
 
   const getCurrentGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return t("goodMorning");
-    if (hour < 17) return t("goodAfternoon");
-    if (hour < 21) return t("goodEvening");
-    return t("goodEvening");
+    if (hour < 12) return t('goodMorning');
+    if (hour < 17) return t('goodAfternoon');
+    if (hour < 21) return t('goodEvening');
+    return t('goodEvening');
   };
 
   const CardMotion = React.memo(({ children, delay = 0, id }) => (
@@ -225,6 +225,7 @@ const HomePage = () => {
       {children}
     </motion.div>
   ));
+  CardMotion.displayName = 'CardMotion';
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
@@ -234,21 +235,21 @@ const HomePage = () => {
           sx={{
             p: 4,
             mb: 4,
-            background: "linear-gradient(135deg, #2E3A59 0%, #4A5B7C 100%)",
-            color: "white",
-            position: "relative",
-            overflow: "hidden",
+            background: 'linear-gradient(135deg, #2E3A59 0%, #4A5B7C 100%)',
+            color: 'white',
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
           <Box
             sx={{
-              position: "absolute",
+              position: 'absolute',
               top: -20,
               right: -20,
               width: 120,
               height: 120,
-              borderRadius: "50%",
-              background: "rgba(255, 255, 255, 0.1)",
+              borderRadius: '50%',
+              background: 'rgba(255, 255, 255, 0.1)',
               opacity: 0.6,
             }}
           />
@@ -260,55 +261,55 @@ const HomePage = () => {
                 sx={{
                   fontWeight: 600,
                   mb: 3,
-                  color: "white",
-                  textShadow: "0 2px 4px rgba(0,0,0,0.3)",
+                  color: 'white',
+                  textShadow: '0 2px 4px rgba(0,0,0,0.3)',
                 }}
               >
-                {getCurrentGreeting()}, {user?.name || t("welcome")}
+                {getCurrentGreeting()}, {user?.name || t('welcome')}
               </Typography>
-              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
                 <Chip
                   icon={<TodayIcon />}
                   label={new Date().toLocaleDateString()}
                   sx={{
-                    backgroundColor: "rgba(255, 255, 255, 0.3)",
-                    color: "white",
+                    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                    color: 'white',
                     fontWeight: 600,
-                    textShadow: "0 1px 2px rgba(0,0,0,0.3)",
+                    textShadow: '0 1px 2px rgba(0,0,0,0.3)',
                   }}
                 />
                 <Chip
                   icon={<TimeIcon />}
                   label={new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
+                    hour: '2-digit',
+                    minute: '2-digit',
                   })}
                   sx={{
-                    backgroundColor: "rgba(255, 255, 255, 0.3)",
-                    color: "white",
+                    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                    color: 'white',
                     fontWeight: 600,
-                    textShadow: "0 1px 2px rgba(0,0,0,0.3)",
+                    textShadow: '0 1px 2px rgba(0,0,0,0.3)',
                   }}
                 />
               </Box>
             </Grid>
-            <Grid item xs={12} md={4} sx={{ textAlign: "center" }}>
+            <Grid item xs={12} md={4} sx={{ textAlign: 'center' }}>
               <Avatar
                 onClick={() => setAvatarSelectorOpen(true)}
                 sx={{
                   width: 80,
                   height: 80,
-                  margin: "0 auto",
-                  backgroundColor: userAvatar.color || "#4285f4",
-                  color: "white",
-                  fontSize: "2rem",
+                  margin: '0 auto',
+                  backgroundColor: userAvatar.color || '#4285f4',
+                  color: 'white',
+                  fontSize: '2rem',
                   fontWeight: 600,
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    backgroundColor: userAvatar.color || "#4285f4",
-                    transform: "scale(1.05)",
-                    filter: "brightness(1.1)",
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  '&:hover': {
+                    backgroundColor: userAvatar.color || '#4285f4',
+                    transform: 'scale(1.05)',
+                    filter: 'brightness(1.1)',
                   },
                 }}
               >
@@ -317,14 +318,14 @@ const HomePage = () => {
               <Typography
                 variant="caption"
                 sx={{
-                  display: "block",
+                  display: 'block',
                   mt: 1,
-                  color: "rgba(255, 255, 255, 0.8)",
-                  cursor: "pointer",
+                  color: 'rgba(255, 255, 255, 0.8)',
+                  cursor: 'pointer',
                 }}
                 onClick={() => setAvatarSelectorOpen(true)}
               >
-                {t("clickToChangeAvatar")}
+                {t('clickToChangeAvatar')}
               </Typography>
             </Grid>
           </Grid>
@@ -344,11 +345,11 @@ const HomePage = () => {
                   onClick={() => handleStatsClick(stat)}
                   sx={{
                     p: 3,
-                    textAlign: "center",
-                    cursor: "pointer",
-                    transition: "all 0.2s ease-in-out",
-                    "&:hover": {
-                      transform: "translateY(-4px)",
+                    textAlign: 'center',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease-in-out',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
                       boxShadow: `0 8px 25px ${stat.color}30`,
                     },
                   }}
@@ -357,7 +358,7 @@ const HomePage = () => {
                     sx={{
                       width: 56,
                       height: 56,
-                      margin: "0 auto",
+                      margin: '0 auto',
                       mb: 2,
                       backgroundColor: `${stat.color}15`,
                       color: stat.color,
@@ -401,9 +402,9 @@ const HomePage = () => {
       <CardMotion delay={0.4}>
         <Typography
           variant="h4"
-          sx={{ fontWeight: 600, mb: 3, color: "#2E3A59" }}
+          sx={{ fontWeight: 600, mb: 3, color: '#2E3A59' }}
         >
-          {t("exploreFeatures")}
+          {t('exploreFeatures')}
         </Typography>
       </CardMotion>
 
@@ -415,16 +416,16 @@ const HomePage = () => {
                 onClick={() => handleFeatureClick(feature)}
                 sx={{
                   p: 3,
-                  height: "100%",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease-in-out",
-                  "&:hover": {
-                    transform: "translateY(-4px)",
+                  height: '100%',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease-in-out',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
                     boxShadow: `0 8px 25px ${feature.color}30`,
                   },
                 }}
               >
-                <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                   <Avatar
                     sx={{
                       width: 48,
@@ -459,11 +460,11 @@ const HomePage = () => {
                   endIcon={<ArrowForwardIcon />}
                   sx={{
                     color: feature.color,
-                    textTransform: "none",
+                    textTransform: 'none',
                     fontWeight: 500,
                   }}
                 >
-                  {t("explore")}
+                  {t('explore')}
                 </Button>
               </Card>
             </CardMotion>
@@ -476,9 +477,9 @@ const HomePage = () => {
         <Paper sx={{ p: 3 }}>
           <Typography
             variant="h5"
-            sx={{ fontWeight: 600, mb: 3, color: "#2E3A59" }}
+            sx={{ fontWeight: 600, mb: 3, color: '#2E3A59' }}
           >
-            {t("quickActions")}
+            {t('quickActions')}
           </Typography>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6} md={3}>
@@ -486,14 +487,14 @@ const HomePage = () => {
                 fullWidth
                 variant="outlined"
                 startIcon={<AddIcon />}
-                onClick={() => navigate("/memories/new")}
+                onClick={() => navigate('/memories/new')}
                 sx={{
                   py: 1.5,
-                  textTransform: "none",
+                  textTransform: 'none',
                   fontWeight: 500,
                 }}
               >
-                {t("addMemory")}
+                {t('addMemory')}
               </Button>
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
@@ -501,14 +502,14 @@ const HomePage = () => {
                 fullWidth
                 variant="outlined"
                 startIcon={<ChatIcon />}
-                onClick={() => navigate("/chat")}
+                onClick={() => navigate('/chat')}
                 sx={{
                   py: 1.5,
-                  textTransform: "none",
+                  textTransform: 'none',
                   fontWeight: 500,
                 }}
               >
-                {t("startChat")}
+                {t('startChat')}
               </Button>
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
@@ -516,14 +517,14 @@ const HomePage = () => {
                 fullWidth
                 variant="outlined"
                 startIcon={<MemoryIcon />}
-                onClick={() => navigate("/memories")}
+                onClick={() => navigate('/memories')}
                 sx={{
                   py: 1.5,
-                  textTransform: "none",
+                  textTransform: 'none',
                   fontWeight: 500,
                 }}
               >
-                {t("viewMemories")}
+                {t('viewMemories')}
               </Button>
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
@@ -531,14 +532,14 @@ const HomePage = () => {
                 fullWidth
                 variant="outlined"
                 startIcon={<PersonIcon />}
-                onClick={() => navigate("/profile")}
+                onClick={() => navigate('/profile')}
                 sx={{
                   py: 1.5,
-                  textTransform: "none",
+                  textTransform: 'none',
                   fontWeight: 500,
                 }}
               >
-                {t("profile")}
+                {t('profile')}
               </Button>
             </Grid>
           </Grid>
@@ -549,10 +550,10 @@ const HomePage = () => {
       <AvatarSelector
         open={avatarSelectorOpen}
         onClose={() => setAvatarSelectorOpen(false)}
-        onSelect={(avatar) => {
+        onSelect={avatar => {
           setUserAvatar(avatar);
-          localStorage.setItem("userAvatar", JSON.stringify(avatar));
-          toast.success(`${t("avatarChanged")} ${avatar.label}`);
+          localStorage.setItem('userAvatar', JSON.stringify(avatar));
+          toast.success(`${t('avatarChanged')} ${avatar.label}`);
         }}
         currentAvatar={userAvatar.id}
       />

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Box,
   List,
@@ -10,32 +10,32 @@ import {
   useMediaQuery,
   useTheme,
   Drawer,
-} from "@mui/material";
+} from '@mui/material';
 import {
   Home as HomeIcon,
   Memory as MemoryIcon,
   Chat as ChatIcon,
   Person as PersonIcon,
-} from "@mui/icons-material";
-import { useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage } from "../../contexts/LanguageContext";
+} from '@mui/icons-material';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const Layout = ({ children }) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { t } = useLanguage();
 
   const menuItems = [
-    { text: t("home"), icon: <HomeIcon />, path: "/" },
-    { text: t("memories"), icon: <MemoryIcon />, path: "/memories" },
-    { text: t("chat"), icon: <ChatIcon />, path: "/chat" },
-    { text: t("profile"), icon: <PersonIcon />, path: "/profile" },
+    { text: t('home'), icon: <HomeIcon />, path: '/' },
+    { text: t('memories'), icon: <MemoryIcon />, path: '/memories' },
+    { text: t('chat'), icon: <ChatIcon />, path: '/chat' },
+    { text: t('profile'), icon: <PersonIcon />, path: '/profile' },
   ];
 
-  const handleNavigate = (path) => {
+  const handleNavigate = path => {
     navigate(path);
     if (isMobile) {
       // close drawer if on mobile
@@ -45,27 +45,27 @@ const Layout = ({ children }) => {
   const drawer = (
     <Box
       sx={{
-        height: "100%",
-        background: "rgba(255, 255, 255, 0.95)",
-        backdropFilter: "blur(20px)",
+        height: '100%',
+        background: 'rgba(255, 255, 255, 0.95)',
+        backdropFilter: 'blur(20px)',
       }}
     >
       <Box
         sx={{
           p: 3,
-          textAlign: "center",
-          borderBottom: "1px solid #E1E8ED",
+          textAlign: 'center',
+          borderBottom: '1px solid #E1E8ED',
         }}
       >
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 20 }}
         >
           <Typography
             variant="h4"
             sx={{
-              color: "primary.main",
+              color: 'primary.main',
               fontWeight: 600,
               mb: 1,
             }}
@@ -92,23 +92,23 @@ const Layout = ({ children }) => {
                 selected={location.pathname === menuItem.path}
                 sx={{
                   borderRadius: 3,
-                  transition: "all 0.3s",
-                  "&.Mui-selected": {
-                    backgroundColor: "primary.main",
-                    color: "white",
-                    "&:hover": {
-                      backgroundColor: "primary.dark",
+                  transition: 'all 0.3s',
+                  '&.Mui-selected': {
+                    backgroundColor: 'primary.main',
+                    color: 'white',
+                    '&:hover': {
+                      backgroundColor: 'primary.dark',
                     },
                   },
-                  "&:hover": {
-                    backgroundColor: "action.hover",
+                  '&:hover': {
+                    backgroundColor: 'action.hover',
                   },
                 }}
               >
                 <ListItemIcon
                   sx={{
                     color:
-                      location.pathname === menuItem.path ? "white" : "inherit",
+                      location.pathname === menuItem.path ? 'white' : 'inherit',
                     minWidth: 40,
                   }}
                 >
@@ -117,13 +117,13 @@ const Layout = ({ children }) => {
                 <ListItemText
                   primary={menuItem.text}
                   sx={{
-                    "& .MuiTypography-root": {
+                    '& .MuiTypography-root': {
                       fontWeight:
                         location.pathname === menuItem.path ? 600 : 400,
                       color:
                         location.pathname === menuItem.path
-                          ? "#fff"
-                          : "inherit",
+                          ? '#fff'
+                          : 'inherit',
                     },
                   }}
                 />
@@ -136,18 +136,18 @@ const Layout = ({ children }) => {
   );
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh" }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
       {/* Permanent Drawer */}
       <Box component="nav" sx={{ width: { md: 280 }, flexShrink: { md: 0 } }}>
         <Drawer
           variant="permanent"
           sx={{
-            display: { xs: "none", md: "block" },
-            "& .MuiDrawer-paper": {
-              boxSizing: "border-box",
+            display: { xs: 'none', md: 'block' },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
               width: 280,
-              border: "none",
-              background: "transparent",
+              border: 'none',
+              background: 'transparent',
             },
           }}
           open

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Container,
   Typography,
@@ -8,7 +8,7 @@ import {
   Button,
   TextField,
   Box,
-} from "@mui/material";
+} from '@mui/material';
 
 import {
   Edit as EditIcon,
@@ -38,16 +38,16 @@ import {
   Flight as TravelIcon,
   Camera as CameraIcon,
   Brush as ArtIcon,
-} from "@mui/icons-material";
+} from '@mui/icons-material';
 
-import { useAuth } from "../contexts/AuthContext";
-import { useLanguage } from "../contexts/LanguageContext";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import AvatarSelector from "../components/Common/AvatarSelector";
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import AvatarSelector from '../components/Common/AvatarSelector';
 
-const navyBlue = "#0d1b2a";
-const lightGray = "#f5f7fa";
+const navyBlue = '#0d1b2a';
+const lightGray = '#f5f7fa';
 
 const ProfilePage = () => {
   const { user, updateUser, logout } = useAuth();
@@ -56,20 +56,20 @@ const ProfilePage = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [avatarSelectorOpen, setAvatarSelectorOpen] = useState(false);
   const [userAvatar, setUserAvatar] = useState(() => {
-    const saved = localStorage.getItem("userAvatar");
+    const saved = localStorage.getItem('userAvatar');
     return saved
       ? JSON.parse(saved)
-      : { id: "person", label: "Person", color: "#4285f4" };
+      : { id: 'person', label: 'Person', color: '#4285f4' };
   });
   const [formData, setFormData] = useState({
-    name: user?.name || "",
-    email: user?.email || "",
-    phone: user?.phone || "",
-    bio: user?.bio || "",
+    name: user?.name || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
+    bio: user?.bio || '',
   });
 
   // Avatar icon mapping
-  const getAvatarIcon = (avatarId) => {
+  const getAvatarIcon = avatarId => {
     const iconMap = {
       person: PersonIcon,
       elderly: ElderlyIcon,
@@ -97,10 +97,10 @@ const ProfilePage = () => {
   };
 
   const stats = [
-    { label: "Memories", value: 0, icon: <MemoryIcon /> },
-    { label: "Chats", value: 0, icon: <ChatIcon /> },
-    { label: "Active Days", value: 0, icon: <TrendingUpIcon /> },
-    { label: "Favorites", value: 0, icon: <FavoriteIcon /> },
+    { label: 'Memories', value: 0, icon: <MemoryIcon /> },
+    { label: 'Chats', value: 0, icon: <ChatIcon /> },
+    { label: 'Active Days', value: 0, icon: <TrendingUpIcon /> },
+    { label: 'Favorites', value: 0, icon: <FavoriteIcon /> },
   ];
 
   const handleSave = () => {
@@ -110,8 +110,8 @@ const ProfilePage = () => {
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
-    toast.success(t("loggedOutSuccessfully"));
+    navigate('/login');
+    toast.success(t('loggedOutSuccessfully'));
   };
 
   return (
@@ -119,23 +119,23 @@ const ProfilePage = () => {
       <Card
         sx={{
           p: 3,
-          backgroundColor: "white",
+          backgroundColor: 'white',
           border: `1px solid ${lightGray}`,
         }}
       >
         <Grid container spacing={2} alignItems="center">
           <Grid item>
-            <Box sx={{ position: "relative", display: "inline-block" }}>
+            <Box sx={{ position: 'relative', display: 'inline-block' }}>
               <Avatar
                 sx={{
                   width: 80,
                   height: 80,
                   bgcolor: userAvatar.color || navyBlue,
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    transform: "scale(1.05)",
-                    filter: "brightness(1.1)",
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  '&:hover': {
+                    transform: 'scale(1.05)',
+                    filter: 'brightness(1.1)',
                   },
                 }}
                 onClick={() => setAvatarSelectorOpen(true)}
@@ -146,18 +146,18 @@ const ProfilePage = () => {
                 size="small"
                 onClick={() => setAvatarSelectorOpen(true)}
                 sx={{
-                  position: "absolute",
+                  position: 'absolute',
                   bottom: -5,
                   right: -5,
                   minWidth: 24,
                   width: 24,
                   height: 24,
-                  borderRadius: "50%",
+                  borderRadius: '50%',
                   bgcolor: navyBlue,
-                  color: "white",
-                  "&:hover": {
+                  color: 'white',
+                  '&:hover': {
                     bgcolor: navyBlue,
-                    filter: "brightness(1.2)",
+                    filter: 'brightness(1.2)',
                   },
                 }}
               >
@@ -167,12 +167,12 @@ const ProfilePage = () => {
           </Grid>
           <Grid item xs>
             <Typography variant="h5" sx={{ color: navyBlue }}>
-              {formData.name || "User Name"}
+              {formData.name || 'User Name'}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {formData.email || "user@example.com"}
+              {formData.email || 'user@example.com'}
             </Typography>
-            <Box sx={{ mt: 1, display: "flex", gap: 1, flexWrap: "wrap" }}>
+            <Box sx={{ mt: 1, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
               <Button
                 onClick={() => {
                   if (isEditing) handleSave();
@@ -181,12 +181,12 @@ const ProfilePage = () => {
                 variant="outlined"
                 startIcon={<EditIcon />}
                 sx={{
-                  textTransform: "none",
+                  textTransform: 'none',
                   color: navyBlue,
                   borderColor: navyBlue,
                 }}
               >
-                {isEditing ? "Save" : "Edit Profile"}
+                {isEditing ? 'Save' : 'Edit Profile'}
               </Button>
               <Button
                 onClick={handleLogout}
@@ -194,7 +194,7 @@ const ProfilePage = () => {
                 startIcon={<LogoutIcon />}
                 color="error"
                 sx={{
-                  textTransform: "none",
+                  textTransform: 'none',
                 }}
               >
                 Logout
@@ -206,10 +206,10 @@ const ProfilePage = () => {
 
       {/* Stats Grid with zero values */}
       <Grid container spacing={2} mt={2}>
-        {stats.map((stat) => (
+        {stats.map(stat => (
           <Grid item xs={6} sm={3} key={stat.label}>
-            <Card sx={{ p: 2, textAlign: "center", backgroundColor: "white" }}>
-              <Avatar sx={{ bgcolor: navyBlue, mx: "auto", mb: 1 }}>
+            <Card sx={{ p: 2, textAlign: 'center', backgroundColor: 'white' }}>
+              <Avatar sx={{ bgcolor: navyBlue, mx: 'auto', mb: 1 }}>
                 {stat.icon}
               </Avatar>
               <Typography variant="h6" sx={{ color: navyBlue }}>
@@ -224,7 +224,7 @@ const ProfilePage = () => {
       </Grid>
 
       {/* Editable Fields */}
-      <Card sx={{ p: 3, mt: 3, backgroundColor: "white" }}>
+      <Card sx={{ p: 3, mt: 3, backgroundColor: 'white' }}>
         <Typography variant="h6" sx={{ mb: 2, color: navyBlue }}>
           Profile Details
         </Typography>
@@ -233,9 +233,7 @@ const ProfilePage = () => {
             <TextField
               label="Name"
               value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
+              onChange={e => setFormData({ ...formData, name: e.target.value })}
               fullWidth
               disabled={!isEditing}
               variant="outlined"
@@ -245,7 +243,7 @@ const ProfilePage = () => {
             <TextField
               label="Email"
               value={formData.email}
-              onChange={(e) =>
+              onChange={e =>
                 setFormData({ ...formData, email: e.target.value })
               }
               fullWidth
@@ -257,7 +255,7 @@ const ProfilePage = () => {
             <TextField
               label="Phone"
               value={formData.phone}
-              onChange={(e) =>
+              onChange={e =>
                 setFormData({ ...formData, phone: e.target.value })
               }
               fullWidth
@@ -269,9 +267,7 @@ const ProfilePage = () => {
             <TextField
               label="Bio"
               value={formData.bio}
-              onChange={(e) =>
-                setFormData({ ...formData, bio: e.target.value })
-              }
+              onChange={e => setFormData({ ...formData, bio: e.target.value })}
               fullWidth
               multiline
               rows={3}
@@ -300,9 +296,9 @@ const ProfilePage = () => {
       <AvatarSelector
         open={avatarSelectorOpen}
         onClose={() => setAvatarSelectorOpen(false)}
-        onSelect={(avatar) => {
+        onSelect={avatar => {
           setUserAvatar(avatar);
-          localStorage.setItem("userAvatar", JSON.stringify(avatar));
+          localStorage.setItem('userAvatar', JSON.stringify(avatar));
           toast.success(`Avatar changed to ${avatar.label}`);
         }}
         currentAvatar={userAvatar.id}

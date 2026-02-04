@@ -10,20 +10,22 @@ function Memories() {
 
   useEffect(() => {
     // Fetch all memories
-    axios.get(`/api/memories/get-memories/${uid}`)
-      .then((response) => {
+    axios
+      .get(`/api/memories/get-memories/${uid}`)
+      .then(response => {
         setMemories(response.data);
       })
-      .catch((error) => {
+      .catch(error => {
         console.error('Error fetching memories:', error);
       });
 
     // Fetch family memories
-    axios.get(`/api/memories/get-memories-by-topic/${uid}/family`)
-      .then((response) => {
+    axios
+      .get(`/api/memories/get-memories-by-topic/${uid}/family`)
+      .then(response => {
         setFamilyMemories(response.data);
       })
-      .catch((error) => {
+      .catch(error => {
         console.error('Error fetching family memories:', error);
       });
   }, [uid]);
@@ -38,7 +40,9 @@ function Memories() {
           <p>📝 Text: {memory.text}</p>
           <p>🗂 Summary: {memory.summary}</p>
           <p>🏷 Tags: {memory.tags.join(', ')}</p>
-          <p>📅 Date: {memory.date} at {memory.time}</p>
+          <p>
+            📅 Date: {memory.date} at {memory.time}
+          </p>
           <hr />
         </div>
       ))}
@@ -51,7 +55,9 @@ function Memories() {
           <p>📝 Text: {memory.text}</p>
           <p>🗂 Summary: {memory.summary}</p>
           <p>🏷 Tags: {memory.tags.join(', ')}</p>
-          <p>📅 Date: {memory.date} at {memory.time}</p>
+          <p>
+            📅 Date: {memory.date} at {memory.time}
+          </p>
           <hr />
         </div>
       ))}

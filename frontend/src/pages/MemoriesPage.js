@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Container,
@@ -22,10 +22,9 @@ import {
   IconButton,
   Menu,
   MenuList,
-  MenuItem as MenuItemComponent,
   Divider,
   Skeleton,
-} from "@mui/material";
+} from '@mui/material';
 import {
   Search as SearchIcon,
   Add as AddIcon,
@@ -43,19 +42,19 @@ import {
   Image as ImageIcon,
   AudioFile as AudioIcon,
   VideoFile as VideoIcon,
-} from "@mui/icons-material";
-import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { formatDistanceToNow } from "date-fns";
+} from '@mui/icons-material';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { formatDistanceToNow } from 'date-fns';
 
 const MemoriesPage = () => {
   const navigate = useNavigate();
   const [memories, setMemories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("newest");
-  const [filterEmotion, setFilterEmotion] = useState("all");
-  const [viewMode, setViewMode] = useState("grid");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortBy, setSortBy] = useState('newest');
+  const [filterEmotion, setFilterEmotion] = useState('all');
+  const [viewMode, setViewMode] = useState('grid');
   const [menuAnchor, setMenuAnchor] = useState(null);
   const [selectedMemory, setSelectedMemory] = useState(null);
 
@@ -64,75 +63,75 @@ const MemoriesPage = () => {
     const mockMemories = [
       {
         id: 1,
-        title: "Lunch with Sarah at the new café",
+        title: 'Lunch with Sarah at the new café',
         content:
-          "Had such a wonderful time catching up with Sarah today. The café had the most beautiful garden seating, and we talked for hours about everything and nothing. The lavender latte was incredible!",
-        emotion: "happy",
-        tags: ["friends", "food", "café"],
-        date: new Date("2024-01-15"),
+          'Had such a wonderful time catching up with Sarah today. The café had the most beautiful garden seating, and we talked for hours about everything and nothing. The lavender latte was incredible!',
+        emotion: 'happy',
+        tags: ['friends', 'food', 'café'],
+        date: new Date('2024-01-15'),
         isFavorite: true,
-        mediaType: "image",
-        color: "#a8b3ff",
+        mediaType: 'image',
+        color: '#a8b3ff',
       },
       {
         id: 2,
-        title: "Peaceful morning walk",
+        title: 'Peaceful morning walk',
         content:
-          "Started my day with a gentle walk through the park. The morning mist was lifting, and I could hear birds singing. Found a new trail that leads to a small pond.",
-        emotion: "peaceful",
-        tags: ["nature", "exercise", "morning"],
-        date: new Date("2024-01-14"),
+          'Started my day with a gentle walk through the park. The morning mist was lifting, and I could hear birds singing. Found a new trail that leads to a small pond.',
+        emotion: 'peaceful',
+        tags: ['nature', 'exercise', 'morning'],
+        date: new Date('2024-01-14'),
         isFavorite: false,
-        mediaType: "audio",
-        color: "#b3ffe6",
+        mediaType: 'audio',
+        color: '#b3ffe6',
       },
       {
         id: 3,
-        title: "Family dinner celebration",
+        title: 'Family dinner celebration',
         content:
           "Celebrated my grandson's birthday today. The whole family was together, and we shared so many laughs. His joy when he saw the train set was priceless.",
-        emotion: "grateful",
-        tags: ["family", "celebration", "birthday"],
-        date: new Date("2024-01-13"),
+        emotion: 'grateful',
+        tags: ['family', 'celebration', 'birthday'],
+        date: new Date('2024-01-13'),
         isFavorite: true,
-        mediaType: "video",
-        color: "#ffb3d9",
+        mediaType: 'video',
+        color: '#ffb3d9',
       },
       {
         id: 4,
         title: 'Reading "The Secret Garden"',
         content:
-          "Spent the afternoon reading in my favorite corner by the window. The way the sunlight filtered through the curtains was magical. This book always brings back childhood memories.",
-        emotion: "content",
-        tags: ["books", "relaxation", "memories"],
-        date: new Date("2024-01-12"),
+          'Spent the afternoon reading in my favorite corner by the window. The way the sunlight filtered through the curtains was magical. This book always brings back childhood memories.',
+        emotion: 'content',
+        tags: ['books', 'relaxation', 'memories'],
+        date: new Date('2024-01-12'),
         isFavorite: false,
-        mediaType: "text",
-        color: "#ffd89b",
+        mediaType: 'text',
+        color: '#ffd89b',
       },
       {
         id: 5,
-        title: "Gardening therapy session",
+        title: 'Gardening therapy session',
         content:
           "Spent the morning tending to my roses. There's something so therapeutic about working with soil and seeing things grow. The new buds are promising a beautiful spring.",
-        emotion: "fulfilled",
-        tags: ["gardening", "therapy", "nature"],
-        date: new Date("2024-01-11"),
+        emotion: 'fulfilled',
+        tags: ['gardening', 'therapy', 'nature'],
+        date: new Date('2024-01-11'),
         isFavorite: false,
-        mediaType: "image",
-        color: "#b3ffe6",
+        mediaType: 'image',
+        color: '#b3ffe6',
       },
       {
         id: 6,
-        title: "Video call with old friends",
+        title: 'Video call with old friends',
         content:
           "Had a virtual reunion with college friends. Even though we're scattered across the country, it felt like no time had passed. Technology is amazing!",
-        emotion: "nostalgic",
-        tags: ["friends", "technology", "memories"],
-        date: new Date("2024-01-10"),
+        emotion: 'nostalgic',
+        tags: ['friends', 'technology', 'memories'],
+        date: new Date('2024-01-10'),
         isFavorite: true,
-        mediaType: "video",
-        color: "#a8b3ff",
+        mediaType: 'video',
+        color: '#a8b3ff',
       },
     ];
 
@@ -143,35 +142,35 @@ const MemoriesPage = () => {
   }, []);
 
   const emotions = [
-    "all",
-    "happy",
-    "peaceful",
-    "grateful",
-    "content",
-    "fulfilled",
-    "nostalgic",
-    "excited",
-    "calm",
+    'all',
+    'happy',
+    'peaceful',
+    'grateful',
+    'content',
+    'fulfilled',
+    'nostalgic',
+    'excited',
+    'calm',
   ];
 
   const emotionColors = {
-    happy: "#ffb3d9",
-    peaceful: "#b3ffe6",
-    grateful: "#a8b3ff",
-    content: "#ffd89b",
-    fulfilled: "#b3ffe6",
-    nostalgic: "#a8b3ff",
-    excited: "#ffb3d9",
-    calm: "#b3ffe6",
+    happy: '#ffb3d9',
+    peaceful: '#b3ffe6',
+    grateful: '#a8b3ff',
+    content: '#ffd89b',
+    fulfilled: '#b3ffe6',
+    nostalgic: '#a8b3ff',
+    excited: '#ffb3d9',
+    calm: '#b3ffe6',
   };
 
-  const getMediaIcon = (type) => {
+  const getMediaIcon = type => {
     switch (type) {
-      case "image":
+      case 'image':
         return <ImageIcon />;
-      case "audio":
+      case 'audio':
         return <AudioIcon />;
-      case "video":
+      case 'video':
         return <VideoIcon />;
       default:
         return <EmotionIcon />;
@@ -180,25 +179,25 @@ const MemoriesPage = () => {
 
   const filteredAndSortedMemories = memories
     .filter(
-      (memory) =>
+      memory =>
         memory.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         memory.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        memory.tags.some((tag) =>
-          tag.toLowerCase().includes(searchTerm.toLowerCase()),
-        ),
+        memory.tags.some(tag =>
+          tag.toLowerCase().includes(searchTerm.toLowerCase())
+        )
     )
     .filter(
-      (memory) => filterEmotion === "all" || memory.emotion === filterEmotion,
+      memory => filterEmotion === 'all' || memory.emotion === filterEmotion
     )
     .sort((a, b) => {
       switch (sortBy) {
-        case "newest":
+        case 'newest':
           return new Date(b.date) - new Date(a.date);
-        case "oldest":
+        case 'oldest':
           return new Date(a.date) - new Date(b.date);
-        case "title":
+        case 'title':
           return a.title.localeCompare(b.title);
-        case "emotion":
+        case 'emotion':
           return a.emotion.localeCompare(b.emotion);
         default:
           return 0;
@@ -215,13 +214,13 @@ const MemoriesPage = () => {
     setSelectedMemory(null);
   };
 
-  const toggleFavorite = (memoryId) => {
-    setMemories((prev) =>
-      prev.map((memory) =>
+  const toggleFavorite = memoryId => {
+    setMemories(prev =>
+      prev.map(memory =>
         memory.id === memoryId
           ? { ...memory, isFavorite: !memory.isFavorite }
-          : memory,
-      ),
+          : memory
+      )
     );
   };
 
@@ -236,14 +235,14 @@ const MemoriesPage = () => {
     >
       <Card
         sx={{
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          position: "relative",
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          position: 'relative',
           background: `linear-gradient(135deg, ${memory.color}15, ${memory.color}05)`,
           border: `1px solid ${memory.color}30`,
-          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-          "&:hover": {
+          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          '&:hover': {
             boxShadow: `0 12px 40px ${memory.color}40`,
           },
         }}
@@ -251,7 +250,7 @@ const MemoriesPage = () => {
         {/* Header with emotion and media type */}
         <Box
           sx={{
-            position: "absolute",
+            position: 'absolute',
             top: 0,
             left: 0,
             right: 0,
@@ -263,13 +262,13 @@ const MemoriesPage = () => {
         <CardContent sx={{ flexGrow: 1, pt: 3 }}>
           <Box
             sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
               mb: 2,
             }}
           >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Avatar
                 sx={{
                   width: 32,
@@ -296,15 +295,12 @@ const MemoriesPage = () => {
                 size="small"
                 onClick={() => toggleFavorite(memory.id)}
                 sx={{
-                  color: memory.isFavorite ? "#ff6b6b" : "action.disabled",
+                  color: memory.isFavorite ? '#ff6b6b' : 'action.disabled',
                 }}
               >
                 {memory.isFavorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
               </IconButton>
-              <IconButton
-                size="small"
-                onClick={(e) => handleMenuOpen(e, memory)}
-              >
+              <IconButton size="small" onClick={e => handleMenuOpen(e, memory)}>
                 <MoreIcon />
               </IconButton>
             </Box>
@@ -315,11 +311,11 @@ const MemoriesPage = () => {
             sx={{
               fontWeight: 600,
               mb: 2,
-              display: "-webkit-box",
+              display: '-webkit-box',
               WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-              cursor: "pointer",
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              cursor: 'pointer',
             }}
             onClick={() => navigate(`/memories/${memory.id}`)}
           >
@@ -331,18 +327,18 @@ const MemoriesPage = () => {
             color="text.secondary"
             sx={{
               mb: 3,
-              display: "-webkit-box",
+              display: '-webkit-box',
               WebkitLineClamp: 3,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
               lineHeight: 1.5,
             }}
           >
             {memory.content}
           </Typography>
 
-          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mb: 2 }}>
-            {memory.tags.slice(0, 3).map((tag) => (
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 2 }}>
+            {memory.tags.slice(0, 3).map(tag => (
               <Chip
                 key={tag}
                 label={tag}
@@ -351,7 +347,7 @@ const MemoriesPage = () => {
                 sx={{
                   borderColor: `${memory.color}50`,
                   color: memory.color,
-                  fontSize: "0.75rem",
+                  fontSize: '0.75rem',
                 }}
               />
             ))}
@@ -363,7 +359,7 @@ const MemoriesPage = () => {
                 sx={{
                   borderColor: `${memory.color}50`,
                   color: memory.color,
-                  fontSize: "0.75rem",
+                  fontSize: '0.75rem',
                 }}
               />
             )}
@@ -371,10 +367,10 @@ const MemoriesPage = () => {
 
           <Box
             sx={{
-              display: "flex",
-              alignItems: "center",
+              display: 'flex',
+              alignItems: 'center',
               gap: 1,
-              color: "text.secondary",
+              color: 'text.secondary',
             }}
           >
             <TimeIcon sx={{ fontSize: 16 }} />
@@ -388,14 +384,14 @@ const MemoriesPage = () => {
           <Button
             size="small"
             onClick={() => navigate(`/memories/${memory.id}`)}
-            sx={{ color: memory.color, textTransform: "none" }}
+            sx={{ color: memory.color, textTransform: 'none' }}
           >
             Read More
           </Button>
           <Button
             size="small"
             startIcon={<ShareIcon />}
-            sx={{ color: memory.color, textTransform: "none" }}
+            sx={{ color: memory.color, textTransform: 'none' }}
           >
             Share
           </Button>
@@ -424,7 +420,7 @@ const MemoriesPage = () => {
               fullWidth
               placeholder="Search memories, tags, or emotions..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={e => setSearchTerm(e.target.value)}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -433,7 +429,7 @@ const MemoriesPage = () => {
                 ),
               }}
               sx={{
-                "& .MuiOutlinedInput-root": {
+                '& .MuiOutlinedInput-root': {
                   borderRadius: 3,
                 },
               }}
@@ -445,7 +441,7 @@ const MemoriesPage = () => {
               <InputLabel>Sort by</InputLabel>
               <Select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                onChange={e => setSortBy(e.target.value)}
                 label="Sort by"
                 sx={{ borderRadius: 3 }}
               >
@@ -462,14 +458,14 @@ const MemoriesPage = () => {
               <InputLabel>Emotion</InputLabel>
               <Select
                 value={filterEmotion}
-                onChange={(e) => setFilterEmotion(e.target.value)}
+                onChange={e => setFilterEmotion(e.target.value)}
                 label="Emotion"
                 sx={{ borderRadius: 3 }}
               >
-                {emotions.map((emotion) => (
+                {emotions.map(emotion => (
                   <MenuItem key={emotion} value={emotion}>
-                    {emotion === "all"
-                      ? "All Emotions"
+                    {emotion === 'all'
+                      ? 'All Emotions'
                       : emotion.charAt(0).toUpperCase() + emotion.slice(1)}
                   </MenuItem>
                 ))}
@@ -483,13 +479,13 @@ const MemoriesPage = () => {
               exclusive
               onChange={(e, newMode) => newMode && setViewMode(newMode)}
               sx={{
-                "& .MuiToggleButton-root": {
+                '& .MuiToggleButton-root': {
                   borderRadius: 2,
-                  border: "1px solid",
-                  borderColor: "divider",
-                  "&.Mui-selected": {
-                    backgroundColor: "#a8b3ff",
-                    color: "white",
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  '&.Mui-selected': {
+                    backgroundColor: '#a8b3ff',
+                    color: 'white',
                   },
                 },
               }}
@@ -504,12 +500,12 @@ const MemoriesPage = () => {
           </Grid>
 
           <Grid item xs={12} md={2}>
-            <Box sx={{ display: "flex", gap: 1 }}>
+            <Box sx={{ display: 'flex', gap: 1 }}>
               <Chip
                 icon={<FilterIcon />}
                 label={`${filteredAndSortedMemories.length} memories`}
                 variant="outlined"
-                sx={{ borderColor: "#a8b3ff", color: "#a8b3ff" }}
+                sx={{ borderColor: '#a8b3ff', color: '#a8b3ff' }}
               />
             </Box>
           </Grid>
@@ -526,7 +522,7 @@ const MemoriesPage = () => {
                   <Skeleton variant="rectangular" height={100} sx={{ mb: 2 }} />
                   <Skeleton variant="text" height={30} sx={{ mb: 1 }} />
                   <Skeleton variant="text" height={60} sx={{ mb: 2 }} />
-                  <Box sx={{ display: "flex", gap: 1 }}>
+                  <Box sx={{ display: 'flex', gap: 1 }}>
                     <Skeleton variant="rounded" width={60} height={24} />
                     <Skeleton variant="rounded" width={80} height={24} />
                   </Box>
@@ -551,7 +547,7 @@ const MemoriesPage = () => {
       {!loading && filteredAndSortedMemories.length === 0 && (
         <Box
           sx={{
-            textAlign: "center",
+            textAlign: 'center',
             py: 8,
             px: 4,
           }}
@@ -561,21 +557,21 @@ const MemoriesPage = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
           >
-            <EmotionIcon sx={{ fontSize: 80, color: "text.disabled", mb: 2 }} />
-            <Typography variant="h5" sx={{ mb: 2, color: "text.secondary" }}>
+            <EmotionIcon sx={{ fontSize: 80, color: 'text.disabled', mb: 2 }} />
+            <Typography variant="h5" sx={{ mb: 2, color: 'text.secondary' }}>
               No memories found
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-              {searchTerm || filterEmotion !== "all"
-                ? "Try adjusting your search or filters"
-                : "Start creating your first memory!"}
+              {searchTerm || filterEmotion !== 'all'
+                ? 'Try adjusting your search or filters'
+                : 'Start creating your first memory!'}
             </Typography>
             <Button
               variant="contained"
               size="large"
               startIcon={<AddIcon />}
-              onClick={() => navigate("/memories/new")}
-              sx={{ textTransform: "none" }}
+              onClick={() => navigate('/memories/new')}
+              sx={{ textTransform: 'none' }}
             >
               Create Memory
             </Button>
@@ -588,18 +584,18 @@ const MemoriesPage = () => {
         anchorEl={menuAnchor}
         open={Boolean(menuAnchor)}
         onClose={handleMenuClose}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         PaperProps={{
           sx: {
             borderRadius: 2,
             minWidth: 150,
-            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
           },
         }}
       >
         <MenuList dense>
-          <MenuItemComponent
+          <MenuItem
             onClick={() => {
               navigate(`/memories/${selectedMemory?.id}/edit`);
               handleMenuClose();
@@ -607,19 +603,16 @@ const MemoriesPage = () => {
           >
             <EditIcon sx={{ mr: 2, fontSize: 20 }} />
             Edit
-          </MenuItemComponent>
-          <MenuItemComponent onClick={handleMenuClose}>
+          </MenuItem>
+          <MenuItem onClick={handleMenuClose}>
             <ShareIcon sx={{ mr: 2, fontSize: 20 }} />
             Share
-          </MenuItemComponent>
+          </MenuItem>
           <Divider />
-          <MenuItemComponent
-            onClick={handleMenuClose}
-            sx={{ color: "error.main" }}
-          >
+          <MenuItem onClick={handleMenuClose} sx={{ color: 'error.main' }}>
             <DeleteIcon sx={{ mr: 2, fontSize: 20 }} />
             Delete
-          </MenuItemComponent>
+          </MenuItem>
         </MenuList>
       </Menu>
 
@@ -627,16 +620,16 @@ const MemoriesPage = () => {
       <Fab
         color="primary"
         sx={{
-          position: "fixed",
+          position: 'fixed',
           bottom: 24,
           right: 24,
-          background: "linear-gradient(135deg, #a8b3ff 0%, #ffb3d9 100%)",
-          "&:hover": {
-            background: "linear-gradient(135deg, #9aa5ff 0%, #ff99d1 100%)",
-            transform: "scale(1.1)",
+          background: 'linear-gradient(135deg, #a8b3ff 0%, #ffb3d9 100%)',
+          '&:hover': {
+            background: 'linear-gradient(135deg, #9aa5ff 0%, #ff99d1 100%)',
+            transform: 'scale(1.1)',
           },
         }}
-        onClick={() => navigate("/memories/new")}
+        onClick={() => navigate('/memories/new')}
       >
         <AddIcon />
       </Fab>

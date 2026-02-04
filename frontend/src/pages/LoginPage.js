@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Box,
   Container,
@@ -7,21 +7,21 @@ import {
   Button,
   Typography,
   Stack,
-} from "@mui/material";
-import { motion } from "framer-motion";
-import { useAuth } from "../contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+} from '@mui/material';
+import { motion } from 'framer-motion';
+import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const LoginPage = () => {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const { login, register } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
 
@@ -35,10 +35,10 @@ const LoginPage = () => {
       }
 
       if (success) {
-        navigate("/language-selection");
+        navigate('/language-selection');
       }
     } catch (error) {
-      console.error("Authentication error:", error);
+      console.error('Authentication error:', error);
     } finally {
       setLoading(false);
     }
@@ -47,11 +47,11 @@ const LoginPage = () => {
   return (
     <Box
       sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#f5f5f5",
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#f5f5f5',
         px: 2,
       }}
     >
@@ -66,21 +66,21 @@ const LoginPage = () => {
             sx={{
               p: 4,
               borderRadius: 2,
-              background: "white",
-              border: "1px solid #e0e0e0",
+              background: 'white',
+              border: '1px solid #e0e0e0',
             }}
           >
             {/* Header */}
-            <Box sx={{ textAlign: "center", mb: 4 }}>
+            <Box sx={{ textAlign: 'center', mb: 4 }}>
               <Typography
                 variant="h4"
                 sx={{
                   fontWeight: 600,
-                  color: "#333",
+                  color: '#333',
                   mb: 2,
                 }}
               >
-                {isSignUp ? "Sign up" : "Login or signup"}
+                {isSignUp ? 'Sign up' : 'Login or signup'}
               </Typography>
             </Box>
 
@@ -89,7 +89,7 @@ const LoginPage = () => {
               <Stack spacing={3}>
                 {isSignUp && (
                   <Box>
-                    <Typography variant="body1" sx={{ mb: 1, color: "#333" }}>
+                    <Typography variant="body1" sx={{ mb: 1, color: '#333' }}>
                       Name
                     </Typography>
                     <TextField
@@ -97,11 +97,11 @@ const LoginPage = () => {
                       placeholder="Name"
                       variant="outlined"
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={e => setName(e.target.value)}
                       required
                       sx={{
-                        "& .MuiOutlinedInput-root": {
-                          backgroundColor: "#f9f9f9",
+                        '& .MuiOutlinedInput-root': {
+                          backgroundColor: '#f9f9f9',
                           borderRadius: 2,
                         },
                       }}
@@ -110,7 +110,7 @@ const LoginPage = () => {
                 )}
 
                 <Box>
-                  <Typography variant="body1" sx={{ mb: 1, color: "#333" }}>
+                  <Typography variant="body1" sx={{ mb: 1, color: '#333' }}>
                     Email
                   </Typography>
                   <TextField
@@ -119,11 +119,11 @@ const LoginPage = () => {
                     variant="outlined"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={e => setEmail(e.target.value)}
                     required
                     sx={{
-                      "& .MuiOutlinedInput-root": {
-                        backgroundColor: "#f9f9f9",
+                      '& .MuiOutlinedInput-root': {
+                        backgroundColor: '#f9f9f9',
                         borderRadius: 2,
                       },
                     }}
@@ -131,7 +131,7 @@ const LoginPage = () => {
                 </Box>
 
                 <Box>
-                  <Typography variant="body1" sx={{ mb: 1, color: "#333" }}>
+                  <Typography variant="body1" sx={{ mb: 1, color: '#333' }}>
                     Password
                   </Typography>
                   <TextField
@@ -140,11 +140,11 @@ const LoginPage = () => {
                     variant="outlined"
                     type="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={e => setPassword(e.target.value)}
                     required
                     sx={{
-                      "& .MuiOutlinedInput-root": {
-                        backgroundColor: "#f9f9f9",
+                      '& .MuiOutlinedInput-root': {
+                        backgroundColor: '#f9f9f9',
                         borderRadius: 2,
                       },
                     }}
@@ -159,17 +159,17 @@ const LoginPage = () => {
                   disabled={loading}
                   sx={{
                     py: 1.5,
-                    fontSize: "1rem",
+                    fontSize: '1rem',
                     fontWeight: 500,
-                    backgroundColor: "#4285f4",
-                    "&:hover": {
-                      backgroundColor: "#3367d6",
+                    backgroundColor: '#4285f4',
+                    '&:hover': {
+                      backgroundColor: '#3367d6',
                     },
                     borderRadius: 2,
-                    textTransform: "none",
+                    textTransform: 'none',
                   }}
                 >
-                  {loading ? "Please wait..." : isSignUp ? "Sign up" : "Log in"}
+                  {loading ? 'Please wait...' : isSignUp ? 'Sign up' : 'Log in'}
                 </Button>
 
                 {/* Sign up Button */}
@@ -180,15 +180,15 @@ const LoginPage = () => {
                     onClick={() => setIsSignUp(true)}
                     sx={{
                       py: 1.5,
-                      fontSize: "1rem",
+                      fontSize: '1rem',
                       fontWeight: 500,
-                      borderColor: "#e0e0e0",
-                      color: "#333",
+                      borderColor: '#e0e0e0',
+                      color: '#333',
                       borderRadius: 2,
-                      textTransform: "none",
-                      "&:hover": {
-                        borderColor: "#ccc",
-                        backgroundColor: "#f9f9f9",
+                      textTransform: 'none',
+                      '&:hover': {
+                        borderColor: '#ccc',
+                        backgroundColor: '#f9f9f9',
                       },
                     }}
                   >
@@ -203,9 +203,9 @@ const LoginPage = () => {
                     onClick={() => setIsSignUp(false)}
                     sx={{
                       py: 1,
-                      fontSize: "0.9rem",
-                      color: "#666",
-                      textTransform: "none",
+                      fontSize: '0.9rem',
+                      color: '#666',
+                      textTransform: 'none',
                     }}
                   >
                     Already have an account? Log in

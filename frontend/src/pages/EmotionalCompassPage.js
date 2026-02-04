@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Container,
   Typography,
@@ -10,7 +10,7 @@ import {
   Avatar,
   LinearProgress,
   Paper,
-} from "@mui/material";
+} from '@mui/material';
 import {
   SentimentSatisfied as HappyIcon,
   SentimentDissatisfied as SadIcon,
@@ -20,63 +20,62 @@ import {
   Lightbulb as InsightIcon,
   TrendingUp as TrendingUpIcon,
   CalendarToday as CalendarIcon,
-} from "@mui/icons-material";
-import { motion } from "framer-motion";
-import { useLanguage } from "../contexts/LanguageContext";
+} from '@mui/icons-material';
+import { motion } from 'framer-motion';
 
 const EmotionalCompassPage = () => {
-  // const { t } = useLanguage(); // Prepared for future translations
+  // Prepared for future translations
 
   // Mock emotional data
   const emotionalData = {
-    currentMood: "Happy",
-    weeklyTrend: "+15%",
+    currentMood: 'Happy',
+    weeklyTrend: '+15%',
     dominantEmotions: [
-      { emotion: "Joy", percentage: 35, color: "#FFD700", icon: <HappyIcon /> },
+      { emotion: 'Joy', percentage: 35, color: '#FFD700', icon: <HappyIcon /> },
       {
-        emotion: "Peace",
+        emotion: 'Peace',
         percentage: 25,
-        color: "#87CEEB",
+        color: '#87CEEB',
         icon: <NeutralIcon />,
       },
-      { emotion: "Love", percentage: 20, color: "#FF69B4", icon: <LoveIcon /> },
+      { emotion: 'Love', percentage: 20, color: '#FF69B4', icon: <LoveIcon /> },
       {
-        emotion: "Gratitude",
+        emotion: 'Gratitude',
         percentage: 15,
-        color: "#98FB98",
+        color: '#98FB98',
         icon: <InsightIcon />,
       },
       {
-        emotion: "Nostalgia",
+        emotion: 'Nostalgia',
         percentage: 5,
-        color: "#DDA0DD",
+        color: '#DDA0DD',
         icon: <ThinkingIcon />,
       },
     ],
     weeklyPattern: [
-      { day: "Mon", mood: 7, memories: 3 },
-      { day: "Tue", mood: 8, memories: 5 },
-      { day: "Wed", mood: 6, memories: 2 },
-      { day: "Thu", mood: 9, memories: 4 },
-      { day: "Fri", mood: 8, memories: 6 },
-      { day: "Sat", mood: 9, memories: 8 },
-      { day: "Sun", mood: 7, memories: 4 },
+      { day: 'Mon', mood: 7, memories: 3 },
+      { day: 'Tue', mood: 8, memories: 5 },
+      { day: 'Wed', mood: 6, memories: 2 },
+      { day: 'Thu', mood: 9, memories: 4 },
+      { day: 'Fri', mood: 8, memories: 6 },
+      { day: 'Sat', mood: 9, memories: 8 },
+      { day: 'Sun', mood: 7, memories: 4 },
     ],
     insights: [
-      "You feel most joyful on weekends when spending time with family",
-      "Your mood improves significantly after creating new memories",
-      "Tuesday and Thursday are your most emotionally balanced days",
-      "Nature-related memories bring you the most peace",
+      'You feel most joyful on weekends when spending time with family',
+      'Your mood improves significantly after creating new memories',
+      'Tuesday and Thursday are your most emotionally balanced days',
+      'Nature-related memories bring you the most peace',
     ],
   };
 
-  const getMoodColor = (mood) => {
-    if (mood >= 8) return "#4CAF50";
-    if (mood >= 6) return "#FF9800";
-    return "#f44336";
+  const getMoodColor = mood => {
+    if (mood >= 8) return '#4CAF50';
+    if (mood >= 6) return '#FF9800';
+    return '#f44336';
   };
 
-  const getMoodIcon = (mood) => {
+  const getMoodIcon = mood => {
     if (mood >= 8) return <HappyIcon />;
     if (mood >= 6) return <NeutralIcon />;
     return <SadIcon />;
@@ -90,10 +89,10 @@ const EmotionalCompassPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <Box sx={{ textAlign: "center", mb: 4 }}>
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
           <Typography
             variant="h3"
-            sx={{ fontWeight: 600, color: "#2E3A59", mb: 2 }}
+            sx={{ fontWeight: 600, color: '#2E3A59', mb: 2 }}
           >
             🧭 Emotional Compass
           </Typography>
@@ -114,9 +113,9 @@ const EmotionalCompassPage = () => {
           >
             <Card
               sx={{
-                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                color: "white",
-                textAlign: "center",
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                color: 'white',
+                textAlign: 'center',
               }}
             >
               <CardContent sx={{ p: 3 }}>
@@ -124,9 +123,9 @@ const EmotionalCompassPage = () => {
                   sx={{
                     width: 80,
                     height: 80,
-                    mx: "auto",
+                    mx: 'auto',
                     mb: 2,
-                    backgroundColor: "rgba(255,255,255,0.2)",
+                    backgroundColor: 'rgba(255,255,255,0.2)',
                   }}
                 >
                   <HappyIcon sx={{ fontSize: 40 }} />
@@ -150,9 +149,9 @@ const EmotionalCompassPage = () => {
           >
             <Card
               sx={{
-                background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-                color: "white",
-                textAlign: "center",
+                background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                color: 'white',
+                textAlign: 'center',
               }}
             >
               <CardContent sx={{ p: 3 }}>
@@ -160,9 +159,9 @@ const EmotionalCompassPage = () => {
                   sx={{
                     width: 80,
                     height: 80,
-                    mx: "auto",
+                    mx: 'auto',
                     mb: 2,
-                    backgroundColor: "rgba(255,255,255,0.2)",
+                    backgroundColor: 'rgba(255,255,255,0.2)',
                   }}
                 >
                   <TrendingUpIcon sx={{ fontSize: 40 }} />
@@ -186,9 +185,9 @@ const EmotionalCompassPage = () => {
           >
             <Card
               sx={{
-                background: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-                color: "white",
-                textAlign: "center",
+                background: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                color: 'white',
+                textAlign: 'center',
               }}
             >
               <CardContent sx={{ p: 3 }}>
@@ -196,9 +195,9 @@ const EmotionalCompassPage = () => {
                   sx={{
                     width: 80,
                     height: 80,
-                    mx: "auto",
+                    mx: 'auto',
                     mb: 2,
-                    backgroundColor: "rgba(255,255,255,0.2)",
+                    backgroundColor: 'rgba(255,255,255,0.2)',
                   }}
                 >
                   <CalendarIcon sx={{ fontSize: 40 }} />
@@ -227,28 +226,28 @@ const EmotionalCompassPage = () => {
               <CardContent>
                 <Typography
                   variant="h5"
-                  sx={{ fontWeight: 600, mb: 3, color: "#2E3A59" }}
+                  sx={{ fontWeight: 600, mb: 3, color: '#2E3A59' }}
                 >
                   Emotional Distribution
                 </Typography>
-                {emotionalData.dominantEmotions.map((emotion, index) => (
+                {emotionalData.dominantEmotions.map(emotion => (
                   <Box key={emotion.emotion} sx={{ mb: 2 }}>
                     <Box
                       sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
                         mb: 1,
                       }}
                     >
                       <Box
-                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                        sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
                       >
                         <Avatar
                           sx={{
                             width: 32,
                             height: 32,
-                            backgroundColor: emotion.color + "20",
+                            backgroundColor: emotion.color + '20',
                             color: emotion.color,
                           }}
                         >
@@ -268,8 +267,8 @@ const EmotionalCompassPage = () => {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        backgroundColor: emotion.color + "20",
-                        "& .MuiLinearProgress-bar": {
+                        backgroundColor: emotion.color + '20',
+                        '& .MuiLinearProgress-bar': {
                           backgroundColor: emotion.color,
                           borderRadius: 4,
                         },
@@ -292,23 +291,23 @@ const EmotionalCompassPage = () => {
               <CardContent>
                 <Typography
                   variant="h5"
-                  sx={{ fontWeight: 600, mb: 3, color: "#2E3A59" }}
+                  sx={{ fontWeight: 600, mb: 3, color: '#2E3A59' }}
                 >
                   Weekly Mood Pattern
                 </Typography>
                 <Box
                   sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
+                    display: 'flex',
+                    justifyContent: 'space-between',
                     mb: 2,
                   }}
                 >
                   {emotionalData.weeklyPattern.map((day, index) => (
-                    <Box key={day.day} sx={{ textAlign: "center", flex: 1 }}>
+                    <Box key={day.day} sx={{ textAlign: 'center', flex: 1 }}>
                       <Typography
                         variant="caption"
                         color="text.secondary"
-                        sx={{ display: "block", mb: 1 }}
+                        sx={{ display: 'block', mb: 1 }}
                       >
                         {day.day}
                       </Typography>
@@ -323,12 +322,12 @@ const EmotionalCompassPage = () => {
                             height: day.mood * 10,
                             backgroundColor: getMoodColor(day.mood),
                             borderRadius: 2,
-                            mx: "auto",
+                            mx: 'auto',
                             mb: 1,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "white",
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: 'white',
                           }}
                         >
                           {getMoodIcon(day.mood)}
@@ -343,25 +342,25 @@ const EmotionalCompassPage = () => {
                 <Box
                   sx={{
                     mt: 2,
-                    display: "flex",
+                    display: 'flex',
                     gap: 2,
-                    justifyContent: "center",
+                    justifyContent: 'center',
                   }}
                 >
                   <Chip
                     size="small"
                     label="Happy (8-10)"
-                    sx={{ backgroundColor: "#4CAF5020", color: "#4CAF50" }}
+                    sx={{ backgroundColor: '#4CAF5020', color: '#4CAF50' }}
                   />
                   <Chip
                     size="small"
                     label="Neutral (6-7)"
-                    sx={{ backgroundColor: "#FF980020", color: "#FF9800" }}
+                    sx={{ backgroundColor: '#FF980020', color: '#FF9800' }}
                   />
                   <Chip
                     size="small"
                     label="Low (1-5)"
-                    sx={{ backgroundColor: "#f4433620", color: "#f44336" }}
+                    sx={{ backgroundColor: '#f4433620', color: '#f44336' }}
                   />
                 </Box>
               </CardContent>
@@ -379,7 +378,7 @@ const EmotionalCompassPage = () => {
         <Paper sx={{ p: 3 }}>
           <Typography
             variant="h5"
-            sx={{ fontWeight: 600, mb: 3, color: "#2E3A59" }}
+            sx={{ fontWeight: 600, mb: 3, color: '#2E3A59' }}
           >
             💡 Emotional Insights
           </Typography>
@@ -393,25 +392,25 @@ const EmotionalCompassPage = () => {
                 >
                   <Card
                     sx={{
-                      backgroundColor: "#f8f9fa",
-                      border: "1px solid #e9ecef",
-                      "&:hover": {
-                        transform: "translateY(-2px)",
-                        transition: "transform 0.2s ease",
+                      backgroundColor: '#f8f9fa',
+                      border: '1px solid #e9ecef',
+                      '&:hover': {
+                        transform: 'translateY(-2px)',
+                        transition: 'transform 0.2s ease',
                       },
                     }}
                   >
                     <CardContent>
                       <Box
                         sx={{
-                          display: "flex",
-                          alignItems: "flex-start",
+                          display: 'flex',
+                          alignItems: 'flex-start',
                           gap: 2,
                         }}
                       >
                         <Avatar
                           sx={{
-                            backgroundColor: "#2E3A59",
+                            backgroundColor: '#2E3A59',
                             width: 32,
                             height: 32,
                           }}

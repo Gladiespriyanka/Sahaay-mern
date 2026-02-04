@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Box,
   Container,
@@ -19,7 +19,7 @@ import {
   Divider,
   Alert,
   LinearProgress,
-} from "@mui/material";
+} from '@mui/material';
 import {
   ArrowBack as BackIcon,
   Save as SaveIcon,
@@ -32,17 +32,17 @@ import {
   EmojiEmotions as EmotionIcon,
   LocationOn as LocationIcon,
   People as PeopleIcon,
-} from "@mui/icons-material";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { useForm, Controller } from "react-hook-form";
+} from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { useForm, Controller } from 'react-hook-form';
 
 const CreateMemoryPage = () => {
   const navigate = useNavigate();
   const [tags, setTags] = useState([]);
   const [people, setPeople] = useState([]);
-  const [newTag, setNewTag] = useState("");
-  const [newPerson, setNewPerson] = useState("");
+  const [newTag, setNewTag] = useState('');
+  const [newPerson, setNewPerson] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
@@ -52,57 +52,57 @@ const CreateMemoryPage = () => {
     watch,
   } = useForm({
     defaultValues: {
-      title: "",
-      content: "",
-      emotion: "",
-      location: "",
-      mediaType: "text",
+      title: '',
+      content: '',
+      emotion: '',
+      location: '',
+      mediaType: 'text',
     },
   });
 
   const emotions = [
-    { value: "happy", label: "Happy", color: "#ffb3d9" },
-    { value: "peaceful", label: "Peaceful", color: "#b3ffe6" },
-    { value: "grateful", label: "Grateful", color: "#a8b3ff" },
-    { value: "content", label: "Content", color: "#ffd89b" },
-    { value: "excited", label: "Excited", color: "#ffb3d9" },
-    { value: "nostalgic", label: "Nostalgic", color: "#a8b3ff" },
-    { value: "calm", label: "Calm", color: "#b3ffe6" },
-    { value: "fulfilled", label: "Fulfilled", color: "#b3ffe6" },
+    { value: 'happy', label: 'Happy', color: '#ffb3d9' },
+    { value: 'peaceful', label: 'Peaceful', color: '#b3ffe6' },
+    { value: 'grateful', label: 'Grateful', color: '#a8b3ff' },
+    { value: 'content', label: 'Content', color: '#ffd89b' },
+    { value: 'excited', label: 'Excited', color: '#ffb3d9' },
+    { value: 'nostalgic', label: 'Nostalgic', color: '#a8b3ff' },
+    { value: 'calm', label: 'Calm', color: '#b3ffe6' },
+    { value: 'fulfilled', label: 'Fulfilled', color: '#b3ffe6' },
   ];
 
   const mediaTypes = [
-    { value: "text", label: "Text Only", icon: <EmotionIcon /> },
-    { value: "image", label: "With Photos", icon: <ImageIcon /> },
-    { value: "audio", label: "Voice Note", icon: <AudioIcon /> },
-    { value: "video", label: "Video", icon: <VideoIcon /> },
+    { value: 'text', label: 'Text Only', icon: <EmotionIcon /> },
+    { value: 'image', label: 'With Photos', icon: <ImageIcon /> },
+    { value: 'audio', label: 'Voice Note', icon: <AudioIcon /> },
+    { value: 'video', label: 'Video', icon: <VideoIcon /> },
   ];
 
-  const selectedEmotion = emotions.find((e) => e.value === watch("emotion"));
+  const selectedEmotion = emotions.find(e => e.value === watch('emotion'));
 
   const addTag = () => {
     if (newTag.trim() && !tags.includes(newTag.trim())) {
       setTags([...tags, newTag.trim()]);
-      setNewTag("");
+      setNewTag('');
     }
   };
 
-  const removeTag = (tagToRemove) => {
-    setTags(tags.filter((tag) => tag !== tagToRemove));
+  const removeTag = tagToRemove => {
+    setTags(tags.filter(tag => tag !== tagToRemove));
   };
 
   const addPerson = () => {
     if (newPerson.trim() && !people.includes(newPerson.trim())) {
       setPeople([...people, newPerson.trim()]);
-      setNewPerson("");
+      setNewPerson('');
     }
   };
 
-  const removePerson = (personToRemove) => {
-    setPeople(people.filter((person) => person !== personToRemove));
+  const removePerson = personToRemove => {
+    setPeople(people.filter(person => person !== personToRemove));
   };
 
-  const onSubmit = async (data) => {
+  const onSubmit = async data => {
     setIsSubmitting(true);
 
     const memoryData = {
@@ -115,9 +115,9 @@ const CreateMemoryPage = () => {
 
     // Simulate API call
     setTimeout(() => {
-      console.log("Memory created:", memoryData);
+      console.log('Memory created:', memoryData);
       setIsSubmitting(false);
-      navigate("/memories");
+      navigate('/memories');
     }, 2000);
   };
 
@@ -129,8 +129,8 @@ const CreateMemoryPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", mb: 4 }}>
-          <IconButton onClick={() => navigate("/memories")} sx={{ mr: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
+          <IconButton onClick={() => navigate('/memories')} sx={{ mr: 2 }}>
             <BackIcon />
           </IconButton>
           <Box sx={{ flexGrow: 1 }}>
@@ -151,11 +151,11 @@ const CreateMemoryPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
         >
-          <Card sx={{ mb: 4, p: 4, position: "relative", overflow: "hidden" }}>
+          <Card sx={{ mb: 4, p: 4, position: 'relative', overflow: 'hidden' }}>
             {selectedEmotion && (
               <Box
                 sx={{
-                  position: "absolute",
+                  position: 'absolute',
                   top: 0,
                   left: 0,
                   right: 0,
@@ -165,14 +165,14 @@ const CreateMemoryPage = () => {
               />
             )}
 
-            <CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
+            <CardContent sx={{ p: 0, '&:last-child': { pb: 0 } }}>
               <Grid container spacing={3}>
                 {/* Title */}
                 <Grid item xs={12}>
                   <Controller
                     name="title"
                     control={control}
-                    rules={{ required: "Title is required" }}
+                    rules={{ required: 'Title is required' }}
                     render={({ field }) => (
                       <TextField
                         {...field}
@@ -182,8 +182,8 @@ const CreateMemoryPage = () => {
                         error={!!errors.title}
                         helperText={errors.title?.message}
                         sx={{
-                          "& .MuiOutlinedInput-root": {
-                            fontSize: "1.2rem",
+                          '& .MuiOutlinedInput-root': {
+                            fontSize: '1.2rem',
                             fontWeight: 500,
                           },
                         }}
@@ -197,7 +197,7 @@ const CreateMemoryPage = () => {
                   <Controller
                     name="content"
                     control={control}
-                    rules={{ required: "Please describe your memory" }}
+                    rules={{ required: 'Please describe your memory' }}
                     render={({ field }) => (
                       <TextField
                         {...field}
@@ -221,17 +221,17 @@ const CreateMemoryPage = () => {
                   <Controller
                     name="emotion"
                     control={control}
-                    rules={{ required: "Please select an emotion" }}
+                    rules={{ required: 'Please select an emotion' }}
                     render={({ field }) => (
                       <FormControl fullWidth error={!!errors.emotion}>
                         <InputLabel>How did this make you feel?</InputLabel>
                         <Select {...field} label="How did this make you feel?">
-                          {emotions.map((emotion) => (
+                          {emotions.map(emotion => (
                             <MenuItem key={emotion.value} value={emotion.value}>
                               <Box
                                 sx={{
-                                  display: "flex",
-                                  alignItems: "center",
+                                  display: 'flex',
+                                  alignItems: 'center',
                                   gap: 1,
                                 }}
                               >
@@ -239,7 +239,7 @@ const CreateMemoryPage = () => {
                                   sx={{
                                     width: 16,
                                     height: 16,
-                                    borderRadius: "50%",
+                                    borderRadius: '50%',
                                     backgroundColor: emotion.color,
                                   }}
                                 />
@@ -270,12 +270,12 @@ const CreateMemoryPage = () => {
                       <FormControl fullWidth>
                         <InputLabel>Memory Type</InputLabel>
                         <Select {...field} label="Memory Type">
-                          {mediaTypes.map((type) => (
+                          {mediaTypes.map(type => (
                             <MenuItem key={type.value} value={type.value}>
                               <Box
                                 sx={{
-                                  display: "flex",
-                                  alignItems: "center",
+                                  display: 'flex',
+                                  alignItems: 'center',
                                   gap: 1,
                                 }}
                               >
@@ -304,7 +304,7 @@ const CreateMemoryPage = () => {
                         InputProps={{
                           startAdornment: (
                             <LocationIcon
-                              sx={{ mr: 1, color: "action.active" }}
+                              sx={{ mr: 1, color: 'action.active' }}
                             />
                           ),
                         }}
@@ -332,8 +332,8 @@ const CreateMemoryPage = () => {
                   sx={{
                     fontWeight: 600,
                     mb: 2,
-                    display: "flex",
-                    alignItems: "center",
+                    display: 'flex',
+                    alignItems: 'center',
                     gap: 1,
                   }}
                 >
@@ -341,14 +341,14 @@ const CreateMemoryPage = () => {
                   Tags
                 </Typography>
 
-                <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
+                <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
                   <TextField
                     size="small"
                     placeholder="Add a tag..."
                     value={newTag}
-                    onChange={(e) => setNewTag(e.target.value)}
-                    onKeyPress={(e) =>
-                      e.key === "Enter" && (e.preventDefault(), addTag())
+                    onChange={e => setNewTag(e.target.value)}
+                    onKeyPress={e =>
+                      e.key === 'Enter' && (e.preventDefault(), addTag())
                     }
                     sx={{ flexGrow: 1 }}
                   />
@@ -357,8 +357,8 @@ const CreateMemoryPage = () => {
                   </IconButton>
                 </Box>
 
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                  {tags.map((tag) => (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                  {tags.map(tag => (
                     <Chip
                       key={tag}
                       label={tag}
@@ -367,8 +367,8 @@ const CreateMemoryPage = () => {
                       sx={{
                         backgroundColor: selectedEmotion
                           ? `${selectedEmotion.color}20`
-                          : "rgba(168, 179, 255, 0.2)",
-                        color: selectedEmotion?.color || "#a8b3ff",
+                          : 'rgba(168, 179, 255, 0.2)',
+                        color: selectedEmotion?.color || '#a8b3ff',
                       }}
                     />
                   ))}
@@ -384,8 +384,8 @@ const CreateMemoryPage = () => {
                   sx={{
                     fontWeight: 600,
                     mb: 2,
-                    display: "flex",
-                    alignItems: "center",
+                    display: 'flex',
+                    alignItems: 'center',
                     gap: 1,
                   }}
                 >
@@ -393,14 +393,14 @@ const CreateMemoryPage = () => {
                   People
                 </Typography>
 
-                <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
+                <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
                   <TextField
                     size="small"
                     placeholder="Add a person..."
                     value={newPerson}
-                    onChange={(e) => setNewPerson(e.target.value)}
-                    onKeyPress={(e) =>
-                      e.key === "Enter" && (e.preventDefault(), addPerson())
+                    onChange={e => setNewPerson(e.target.value)}
+                    onKeyPress={e =>
+                      e.key === 'Enter' && (e.preventDefault(), addPerson())
                     }
                     sx={{ flexGrow: 1 }}
                   />
@@ -409,12 +409,12 @@ const CreateMemoryPage = () => {
                   </IconButton>
                 </Box>
 
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                  {people.map((person) => (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                  {people.map(person => (
                     <Chip
                       key={person}
                       avatar={
-                        <Avatar sx={{ fontSize: "0.8rem" }}>
+                        <Avatar sx={{ fontSize: '0.8rem' }}>
                           {person.charAt(0)}
                         </Avatar>
                       }
@@ -422,8 +422,8 @@ const CreateMemoryPage = () => {
                       onDelete={() => removePerson(person)}
                       deleteIcon={<DeleteIcon />}
                       sx={{
-                        backgroundColor: "rgba(255, 179, 217, 0.2)",
-                        color: "#ffb3d9",
+                        backgroundColor: 'rgba(255, 179, 217, 0.2)',
+                        color: '#ffb3d9',
                       }}
                     />
                   ))}
@@ -447,20 +447,20 @@ const CreateMemoryPage = () => {
             <Paper
               sx={{
                 p: 4,
-                textAlign: "center",
-                border: "2px dashed",
-                borderColor: "divider",
+                textAlign: 'center',
+                border: '2px dashed',
+                borderColor: 'divider',
                 borderRadius: 2,
-                cursor: "pointer",
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  borderColor: "primary.main",
-                  backgroundColor: "rgba(168, 179, 255, 0.05)",
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  borderColor: 'primary.main',
+                  backgroundColor: 'rgba(168, 179, 255, 0.05)',
                 },
               }}
             >
               <AttachIcon
-                sx={{ fontSize: 48, color: "text.secondary", mb: 2 }}
+                sx={{ fontSize: 48, color: 'text.secondary', mb: 2 }}
               />
               <Typography variant="h6" color="text.secondary" gutterBottom>
                 Drop files here or click to upload
@@ -483,21 +483,21 @@ const CreateMemoryPage = () => {
               <Box sx={{ mb: 2 }}>
                 <LinearProgress
                   sx={{
-                    "& .MuiLinearProgress-bar": {
-                      background: "linear-gradient(90deg, #a8b3ff, #ffb3d9)",
+                    '& .MuiLinearProgress-bar': {
+                      background: 'linear-gradient(90deg, #a8b3ff, #ffb3d9)',
                     },
                   }}
                 />
               </Box>
             )}
 
-            <Box sx={{ display: "flex", gap: 2, justifyContent: "flex-end" }}>
+            <Box sx={{ display: 'flex', gap: 2, justifyContent: 'flex-end' }}>
               <Button
                 variant="outlined"
                 size="large"
-                onClick={() => navigate("/memories")}
+                onClick={() => navigate('/memories')}
                 disabled={isSubmitting}
-                sx={{ textTransform: "none", minWidth: 120 }}
+                sx={{ textTransform: 'none', minWidth: 120 }}
               >
                 Cancel
               </Button>
@@ -508,9 +508,9 @@ const CreateMemoryPage = () => {
                 size="large"
                 startIcon={<SaveIcon />}
                 disabled={isSubmitting}
-                sx={{ textTransform: "none", minWidth: 140 }}
+                sx={{ textTransform: 'none', minWidth: 140 }}
               >
-                {isSubmitting ? "Saving..." : "Save Memory"}
+                {isSubmitting ? 'Saving...' : 'Save Memory'}
               </Button>
             </Box>
 
@@ -519,8 +519,8 @@ const CreateMemoryPage = () => {
             <Alert
               severity="info"
               sx={{
-                backgroundColor: "rgba(168, 179, 255, 0.1)",
-                border: "1px solid rgba(168, 179, 255, 0.3)",
+                backgroundColor: 'rgba(168, 179, 255, 0.1)',
+                border: '1px solid rgba(168, 179, 255, 0.3)',
               }}
             >
               <Typography variant="body2">
